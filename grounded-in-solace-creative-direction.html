@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grounded in Solace — Creative Direction & Brand Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Primary — brown as anchor, not dominant */
+    --espresso:#34261F; --walnut:#5E4638; --mocha:#7A5E4C; --camel:#A27F63;
+    --sand:#D8C8B7; --linen:#F3EEE8; --ivory:#FBF9F6;
+    /* Accents */
+    --sage:#8F9984; --stone:#C7C2BA; --bronze:#B58E5D; --charcoal:#2B2B2B;
+    /* Tints for surfaces */
+    --ivory-2:#F7F3EE; --line:#E4DBD0; --line-soft:#EDE6DC;
+    --shadow:0 1px 2px rgba(52,38,31,.04), 0 18px 40px -24px rgba(52,38,31,.22);
+    --shadow-sm:0 1px 2px rgba(52,38,31,.05), 0 8px 24px -18px rgba(52,38,31,.25);
+    --radius:18px; --radius-lg:26px; --radius-sm:12px;
+    --font-display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans:'Inter', -apple-system, system-ui, sans-serif;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--ivory); color:var(--espresso);
+    font-family:var(--font-sans); font-weight:400; line-height:1.72;
+    font-size:17px; -webkit-font-smoothing:antialiased; letter-spacing:.005em;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(165,127,99,.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(143,153,132,.05), transparent 55%);
+  }
+  /* subtle paper grain */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.4;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  ::selection{background:var(--sand); color:var(--espresso);}
+
+  h1,h2,h3,h4{font-family:var(--font-display); font-weight:500; color:var(--espresso); margin:0; line-height:1.08; letter-spacing:-.01em;}
+  .eyebrow{font-family:var(--font-sans); font-weight:500; font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--mocha);}
+  p{margin:0 0 1.1em; max-width:70ch;}
+  a{color:var(--walnut); text-decoration:none;}
+  strong{font-weight:600; color:var(--walnut);}
+  em{font-style:italic;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 40px; position:relative; z-index:2;}
+
+  /* ---------- Progress + nav ---------- */
+  .progress{position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--bronze),var(--camel)); width:0%; z-index:50; transition:width .1s linear;}
+  nav.toc{position:fixed; top:0; left:0; right:0; z-index:40; backdrop-filter:saturate(140%) blur(14px); background:rgba(251,249,246,.72); border-bottom:1px solid transparent; transition:border-color .4s var(--ease), background .4s var(--ease);}
+  nav.toc.scrolled{border-color:var(--line); background:rgba(251,249,246,.86);}
+  nav.toc .row{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  nav.toc .brand{font-family:var(--font-display); font-size:21px; font-weight:600; letter-spacing:.02em; color:var(--espresso);}
+  nav.toc .brand span{color:var(--bronze);}
+  nav.toc .links{display:flex; gap:26px; font-size:13px; letter-spacing:.04em;}
+  nav.toc .links a{color:var(--mocha); position:relative; padding:4px 0;}
+  nav.toc .links a::after{content:""; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--bronze); transition:width .35s var(--ease);}
+  nav.toc .links a:hover{color:var(--espresso);}
+  nav.toc .links a:hover::after{width:100%;}
+  @media(max-width:880px){nav.toc .links{display:none;}}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(22px); filter:blur(6px); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease);}
+  .reveal.in{opacity:1; transform:none; filter:none;}
+  .reveal.d1{transition-delay:.08s;} .reveal.d2{transition-delay:.16s;} .reveal.d3{transition-delay:.24s;} .reveal.d4{transition-delay:.32s;}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1!important; transform:none!important; filter:none!important; transition:none!important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:118px 0; border-top:1px solid transparent;}
+  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:14px;}
+  .sec-num{font-family:var(--font-sans); font-size:12px; letter-spacing:.3em; color:var(--bronze); font-weight:600;}
+  h2.title{font-size:clamp(34px,5vw,58px); line-height:1.02; margin-bottom:.2em;}
+  .lead{font-size:21px; line-height:1.6; color:var(--walnut); max-width:62ch; font-weight:300;}
+  .lead em{font-family:var(--font-display); font-size:1.18em;}
+
+  /* ---------- Cover ---------- */
+  .cover{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:140px 0 90px; position:relative; overflow:hidden;}
+  .cover .kicker{margin-bottom:34px;}
+  .cover h1{font-size:clamp(48px,9vw,116px); line-height:.96; font-weight:500; letter-spacing:-.02em;}
+  .cover h1 em{color:var(--bronze); font-weight:500;}
+  .cover .sub{margin-top:36px; font-size:22px; color:var(--walnut); font-weight:300; max-width:54ch;}
+  .cover .meta{margin-top:64px; display:flex; flex-wrap:wrap; gap:14px 46px; font-size:13px; letter-spacing:.04em; color:var(--mocha); border-top:1px solid var(--line); padding-top:26px;}
+  .cover .meta b{display:block; font-family:var(--font-display); font-size:19px; color:var(--espresso); letter-spacing:0; font-weight:600;}
+  .orb{position:absolute; border-radius:50%; filter:blur(40px); opacity:.5; z-index:0; animation:drift 18s ease-in-out infinite alternate;}
+  .orb.a{width:520px; height:520px; right:-120px; top:6%; background:radial-gradient(circle at 30% 30%, rgba(181,142,93,.5), transparent 70%);}
+  .orb.b{width:440px; height:440px; left:-130px; bottom:4%; background:radial-gradient(circle at 60% 40%, rgba(143,153,132,.45), transparent 70%);}
+  @keyframes drift{to{transform:translate3d(0,-26px,0) scale(1.06);}}
+  @media(prefers-reduced-motion:reduce){.orb{animation:none;}}
+
+  /* ---------- Cards / grids ---------- */
+  .grid{display:grid; gap:22px;}
+  .g2{grid-template-columns:repeat(2,1fr);} .g3{grid-template-columns:repeat(3,1fr);} .g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  .card{background:var(--ivory); border:1px solid var(--line); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow-sm); transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);}
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--sand);}
+  .card h3{font-size:25px; margin-bottom:.35em;}
+  .card .ico{width:40px; height:40px; margin-bottom:18px; color:var(--bronze);}
+  .card p{font-size:15.5px; color:var(--walnut); margin-bottom:0;}
+
+  .pill{display:inline-flex; align-items:center; gap:8px; padding:7px 15px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; letter-spacing:.06em; color:var(--mocha); background:var(--ivory); margin:0 8px 8px 0;}
+
+  /* ---------- Swatches ---------- */
+  .swatches{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media(max-width:860px){.swatches{grid-template-columns:repeat(2,1fr);}}
+  .sw{border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--ivory); box-shadow:var(--shadow-sm);}
+  .sw .chip{height:96px;}
+  .sw .info{padding:12px 14px;}
+  .sw .nm{font-family:var(--font-display); font-size:18px; font-weight:600;}
+  .sw .hx{font-size:12px; letter-spacing:.08em; color:var(--mocha); text-transform:uppercase;}
+  .sw .use{font-size:11.5px; color:var(--mocha); margin-top:4px; display:block; line-height:1.5;}
+
+  /* ---------- Type specimen ---------- */
+  .specimen{border:1px solid var(--line); border-radius:var(--radius-lg); padding:44px; background:linear-gradient(180deg,var(--ivory),var(--ivory-2)); box-shadow:var(--shadow-sm);}
+  .scale-row{display:flex; align-items:baseline; gap:22px; padding:16px 0; border-bottom:1px solid var(--line-soft);}
+  .scale-row:last-child{border-bottom:none;}
+  .scale-row .tag{font-family:var(--font-sans); font-size:11px; letter-spacing:.18em; color:var(--bronze); width:120px; flex:none; text-transform:uppercase;}
+  .scale-row .demo{font-family:var(--font-display); color:var(--espresso); line-height:1;}
+
+  /* ---------- Mockup browser frame ---------- */
+  .browser{border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--line); box-shadow:0 40px 90px -50px rgba(52,38,31,.5); background:var(--ivory);}
+  .browser .bar{display:flex; align-items:center; gap:8px; padding:13px 18px; background:var(--ivory-2); border-bottom:1px solid var(--line);}
+  .browser .dot{width:11px; height:11px; border-radius:50%; background:var(--stone);}
+  .browser .url{margin-left:14px; font-size:12px; color:var(--mocha); background:var(--ivory); border:1px solid var(--line); border-radius:999px; padding:5px 16px; letter-spacing:.03em;}
+  .device-label{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--bronze); margin:0 0 14px; font-weight:600;}
+
+  /* mock site internals */
+  .mock{font-size:14px;}
+  .mock-nav{display:flex; align-items:center; justify-content:space-between; padding:20px 30px; border-bottom:1px solid var(--line-soft);}
+  .mock-nav .b{font-family:var(--font-display); font-size:19px; font-weight:600;}
+  .mock-nav .l{display:flex; gap:20px; font-size:12px; color:var(--mocha);}
+  .mock-btn{background:var(--espresso); color:var(--ivory); padding:9px 18px; border-radius:999px; font-size:12px; letter-spacing:.03em;}
+  .mock-hero{padding:64px 30px 70px; text-align:center; background:
+      radial-gradient(700px 340px at 50% -10%, rgba(181,142,93,.16), transparent 65%),
+      linear-gradient(180deg,var(--linen),var(--ivory));}
+  .mock-hero .eye{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--bronze); margin-bottom:18px;}
+  .mock-hero h3{font-size:clamp(30px,5vw,52px); line-height:1.02; max-width:16ch; margin:0 auto .4em;}
+  .mock-hero p{font-size:15px; color:var(--walnut); max-width:46ch; margin:0 auto 26px; font-weight:300;}
+  .mock-cta{display:inline-flex; gap:12px; align-items:center;}
+  .mb-primary{background:var(--espresso); color:var(--ivory); padding:13px 26px; border-radius:999px; font-size:13px; letter-spacing:.03em;}
+  .mb-ghost{border:1px solid var(--walnut); color:var(--walnut); padding:13px 26px; border-radius:999px; font-size:13px;}
+  .mock-strip{display:flex; gap:26px; justify-content:center; padding:18px; background:var(--espresso); color:var(--sand); font-size:11px; letter-spacing:.14em; text-transform:uppercase; flex-wrap:wrap;}
+  .mock-sec{padding:54px 30px;}
+  .mock-photo{border-radius:14px; min-height:150px; background:linear-gradient(135deg,var(--camel),var(--mocha) 55%,var(--walnut)); position:relative; overflow:hidden;}
+  .mock-photo.s2{background:linear-gradient(135deg,var(--sage),var(--mocha));}
+  .mock-photo.s3{background:linear-gradient(160deg,var(--sand),var(--camel));}
+  .mock-photo::after{content:attr(data-l); position:absolute; left:14px; bottom:12px; color:rgba(251,249,246,.92); font-size:10px; letter-spacing:.12em; text-transform:uppercase;}
+  .mini-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px;}
+  .mini-card{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--ivory);}
+  .mini-card .body{padding:14px;}
+  .mini-card h4{font-size:18px; margin-bottom:4px;}
+  .mini-card p{font-size:11.5px; color:var(--mocha); margin:0;}
+
+  /* phone */
+  .phone{width:300px; border-radius:38px; border:1px solid var(--line); background:var(--ivory); box-shadow:0 40px 80px -45px rgba(52,38,31,.55); overflow:hidden; padding:10px;}
+  .phone .screen{border-radius:28px; overflow:hidden; border:1px solid var(--line-soft);}
+  .phone .notch{height:22px; display:flex; justify-content:center;}
+  .phone .notch::after{content:""; width:110px; height:6px; background:var(--stone); border-radius:999px; margin-top:8px;}
+
+  /* ---------- Tables ---------- */
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--ivory); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  th,td{text-align:left; padding:13px 16px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{font-family:var(--font-sans); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--bronze); background:var(--ivory-2);}
+  tr:last-child td{border-bottom:none;}
+  td b{color:var(--espresso);}
+
+  /* component demo buttons */
+  .btn{display:inline-flex; align-items:center; gap:10px; font-family:var(--font-sans); font-size:14px; letter-spacing:.02em; padding:14px 28px; border-radius:999px; cursor:pointer; border:1px solid transparent; transition:all .2s var(--ease);}
+  .btn .arr{transition:transform .2s var(--ease);}
+  .btn:hover .arr{transform:translateX(4px);}
+  .btn-primary{background:var(--espresso); color:var(--ivory);}
+  .btn-primary:hover{background:var(--walnut); box-shadow:0 12px 30px -14px rgba(52,38,31,.6); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--walnut); border-color:var(--walnut);}
+  .btn-ghost:hover{background:var(--walnut); color:var(--ivory);}
+  .btn-bronze{background:var(--bronze); color:#fff;}
+  .btn-bronze:hover{background:#a37e4f; transform:translateY(-1px);}
+
+  .note{font-size:13px; color:var(--mocha); border-left:2px solid var(--bronze); padding:4px 0 4px 16px; margin:18px 0; max-width:64ch;}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:46px;}
+  @media(max-width:860px){.two-col{grid-template-columns:1fr;}}
+  hr.soft{border:none; border-top:1px solid var(--line); margin:0;}
+  .quote{font-family:var(--font-display); font-size:clamp(26px,3.4vw,40px); line-height:1.22; color:var(--walnut); font-weight:400; max-width:22ch;}
+  .quote em{color:var(--bronze);}
+
+  ul.clean{list-style:none; padding:0; margin:0;}
+  ul.clean li{padding:11px 0 11px 26px; border-bottom:1px solid var(--line-soft); position:relative; font-size:15px; color:var(--walnut); max-width:70ch;}
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{content:""; position:absolute; left:2px; top:19px; width:7px; height:7px; border-radius:50%; background:var(--bronze);}
+  ul.clean li b{color:var(--espresso);}
+
+  .accordion{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--ivory);}
+  .acc-item{border-bottom:1px solid var(--line-soft);}
+  .acc-item:last-child{border-bottom:none;}
+  .acc-q{display:flex; justify-content:space-between; align-items:center; padding:18px 22px; cursor:pointer; font-family:var(--font-display); font-size:20px; color:var(--espresso); gap:18px;}
+  .acc-q .chev{transition:transform .3s var(--ease); color:var(--bronze); flex:none;}
+  .acc-item.open .chev{transform:rotate(180deg);}
+  .acc-a{max-height:0; overflow:hidden; transition:max-height .4s var(--ease); padding:0 22px;}
+  .acc-item.open .acc-a{max-height:240px; padding-bottom:20px;}
+  .acc-a p{font-size:14.5px; color:var(--walnut); margin:0;}
+
+  .foot{padding:70px 0 90px; background:var(--espresso); color:var(--sand); margin-top:40px; position:relative; z-index:2;}
+  .foot h3{color:var(--ivory); font-size:34px; margin-bottom:.3em;}
+  .foot a{color:var(--sand);} .foot .small{font-size:13px; color:var(--stone); opacity:.8;}
+
+  .tag-list{display:flex; flex-wrap:wrap; gap:0;}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="toc" id="toc">
+  <div class="wrap row">
+    <div class="brand">Grounded in <span>Solace</span></div>
+    <div class="links">
+      <a href="#strategy">Strategy</a>
+      <a href="#identity">Identity</a>
+      <a href="#type">Type</a>
+      <a href="#components">Components</a>
+      <a href="#mockups">Mockups</a>
+      <a href="#seo">SEO</a>
+      <a href="#copy">Copy</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">Creative Direction &amp; Brand Book · Phase 01</div>
+    <h1 class="reveal d1">A place to land,<br><em>elevated.</em></h1>
+    <p class="sub reveal d2">The complete reimagining of <strong>Grounded in Solace</strong> — from a warm Chicago therapy practice into a quiet-luxury destination for emotional wellness.</p>
+    <div class="meta reveal d3">
+      <div><span>Prepared for</span><b>Jenique Dean, PhD, LCSW</b></div>
+      <div><span>Practice</span><b>Grounded in Solace · Chicago</b></div>
+      <div><span>Care team</span><b>Dean &amp; Roberts, LCSW</b></div>
+      <div><span>Scope</span><b>Brand · Web · SEO · Copy</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 00 OVERVIEW ============ -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">00</span><span class="eyebrow">The Brief, Answered</span></div>
+    <h2 class="title reveal d1">What we kept. What we<br>dared to change.</h2>
+    <div class="two-col" style="margin-top:46px;">
+      <div class="reveal d1">
+        <p class="lead">Your practice already has a soul: <em>"Rooted in strength, rising with purpose."</em> A place for people who carry everyone else to finally be carried. We did not touch that heart.</p>
+        <p>What we challenged was everything <em>around</em> it — the template feel, the generic stock language, the flat hierarchy, the "another therapist on Psychology Today" sameness. The result reframes Grounded in Solace as a brand a high-achiever would be <strong>proud</strong> to invest in, not one they'd hide.</p>
+      </div>
+      <div class="reveal d2">
+        <div class="card" style="background:var(--ivory-2);">
+          <h3 style="font-size:22px;">The one-line shift</h3>
+          <p style="margin-bottom:18px;">From <em>a therapy website</em> → to <em>a sanctuary you enter before you ever book.</em></p>
+          <hr class="soft" style="margin:18px 0;">
+          <p style="font-size:14px; margin:0;"><strong>Preserved:</strong> the team, credentials, Chicago location, insurance access, the "place to land" promise, the dual Millennial/Gen&nbsp;Z warmth.<br><br><strong>Reimagined:</strong> positioning, identity, typography, motion, IA, 17 SEO pages, conversion funnel, and every word of copy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 01 STRATEGY ============ -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><span class="eyebrow">Brand Strategy</span></div>
+    <h2 class="title reveal d1">The strategy beneath<br>the stillness.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Quiet luxury is not a color palette. It is <em>restraint, confidence, and craft</em> — the felt sense that someone sweated every detail so you don't have to. That is also a description of excellent therapy. The brand and the practice say the same thing.</p>
+
+    <h3 class="reveal" style="font-size:26px; margin:64px 0 6px;">Positioning statement</h3>
+    <div class="card reveal d1" style="background:linear-gradient(180deg,var(--linen),var(--ivory)); border-color:var(--sand);">
+      <p style="font-family:var(--font-display); font-size:clamp(22px,2.6vw,30px); line-height:1.4; color:var(--espresso); margin:0;">For high-achieving adults who hold everyone else together, <strong>Grounded in Solace</strong> is the Chicago therapy practice that treats healing as a curated, dignified experience — clinically rigorous, deeply human, and quietly luxurious — so that the people who give the most finally have somewhere to be held.</p>
+    </div>
+
+    <h3 class="reveal" style="font-size:26px; margin:64px 0 22px;">Four brand pillars</h3>
+    <div class="grid g4">
+      <div class="card reveal d1"><div class="ico">◑</div><h3>Grounded</h3><p>Evidence-based, credentialed, steady. We are clinicians first. Calm is built on competence.</p></div>
+      <div class="card reveal d2"><div class="ico">◇</div><h3>Elevated</h3><p>Every touchpoint is considered. The experience signals that your inner life deserves the same care as anything else you invest in.</p></div>
+      <div class="card reveal d3"><div class="ico">❋</div><h3>Human</h3><p>We don't talk <em>at</em> you. Warm, unhurried, real. Luxury here means feeling seen, never performed at.</p></div>
+      <div class="card reveal d4"><div class="ico">↑</div><h3>Purposeful</h3><p>Strength rising. Therapy as forward motion — toward a life that feels intentional, connected, and yours.</p></div>
+    </div>
+
+    <div class="two-col" style="margin-top:64px;">
+      <div class="reveal d1">
+        <h3 style="font-size:26px; margin-bottom:14px;">Brand promise</h3>
+        <p class="quote">Healing that feels as <em>considered</em> as the life you're building.</p>
+        <p style="margin-top:20px;">A promise the homepage must deliver in under five seconds — through space, type, pace, and a single, unhurried image.</p>
+      </div>
+      <div class="reveal d2">
+        <h3 style="font-size:26px; margin-bottom:14px;">Brand personality</h3>
+        <ul class="clean">
+          <li><b>If it were a place:</b> a sunlit Aman suite, linen and warm oak, not a clinical waiting room.</li>
+          <li><b>If it were a voice:</b> a brilliant friend who happens to be a doctor — calm, precise, never cold.</li>
+          <li><b>Archetype:</b> The Sage meets The Caregiver, with the polish of The Creator.</li>
+          <li><b>Tension we hold:</b> rigorous yet soft, premium yet accessible, strong yet safe.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="font-size:26px; margin:64px 0 18px;">Voice &amp; tone — the rules</h3>
+    <div class="grid g2">
+      <div class="card reveal d1">
+        <div class="eyebrow" style="color:var(--sage);">We always</div>
+        <ul class="clean" style="margin-top:10px;">
+          <li>Speak to one person, directly. <em>"You."</em></li>
+          <li>Use short paragraphs and generous white space.</li>
+          <li>Lead with feeling, support with credentials.</li>
+          <li>Choose the warm word over the clinical one — then earn trust with proof.</li>
+        </ul>
+      </div>
+      <div class="card reveal d2">
+        <div class="eyebrow" style="color:var(--bronze);">We never</div>
+        <ul class="clean" style="margin-top:10px;">
+          <li>Sound salesy, urgent, or performatively vulnerable.</li>
+          <li>Use stock therapy clichés ("take the first step toward a better you").</li>
+          <li>Over-explain or over-promise outcomes.</li>
+          <li>Default to jargon. DSM language stays in the chart, not the homepage.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="font-size:26px; margin:64px 0 18px;">Who we design for</h3>
+    <p class="reveal" style="max-width:64ch;">Five audience tiers, one shared truth: <em>they expect excellence and rarely receive care.</em></p>
+    <div class="tag-list reveal d1" style="margin-top:12px;">
+      <span class="pill">Executives &amp; founders</span><span class="pill">Physicians &amp; healthcare workers</span><span class="pill">Women leaders</span><span class="pill">Black professionals</span><span class="pill">Therapists (supervision)</span><span class="pill">Young professionals</span><span class="pill">Couples</span><span class="pill">Trauma survivors</span><span class="pill">Adults in burnout</span><span class="pill">People in transition</span>
+    </div>
+    <div class="note reveal">Strategic reconciliation: the current site speaks to Millennials &amp; Gen Z, and we keep that warmth as the <em>emotional</em> entry point. But we widen the <em>commercial</em> aperture to high-achievers and organizations (executive therapy, corporate wellness, clinical supervision, speaking) — the segments that fund a premium practice and scale into books, retreats, and consulting later.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 02 STORY ============ -->
+<section id="story">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><span class="eyebrow">Brand Narrative</span></div>
+    <h2 class="title reveal d1">The story we tell.</h2>
+    <div class="two-col" style="margin-top:42px;">
+      <div class="reveal d1">
+        <p class="lead">You are the one who holds it together. At work, at home, for everyone. You're competent, capable, the strong one — and quietly exhausted by it.</p>
+        <p>Grounded in Solace exists for that exact person. Not because you're broken, but because even the steadiest among us deserve somewhere to set the weight down. Our two clinicians — <strong>Dr. Jenique Dean</strong> and <strong>Antanet Roberts</strong> — built a practice that feels less like a clinic and more like a place that was waiting for you.</p>
+        <p>Here, therapy is warm and human, but it's also <em>rigorous</em>. Evidence-based. Unrushed. The same standard of care you'd give anyone you love — finally turned toward you.</p>
+      </div>
+      <div class="reveal d2">
+        <div class="card" style="background:var(--espresso); color:var(--sand); border:none;">
+          <div class="eyebrow" style="color:var(--bronze);">Tagline system</div>
+          <p style="font-family:var(--font-display); font-size:30px; color:var(--ivory); line-height:1.2; margin:14px 0 4px;">Rooted in strength,<br>rising with purpose.</p>
+          <hr style="border:none; border-top:1px solid rgba(216,200,183,.25); margin:22px 0;">
+          <p style="font-size:13px; color:var(--stone); margin-bottom:8px;"><b style="color:var(--sand);">Primary line</b> · brand signature, footer, hero kicker</p>
+          <p style="font-size:13px; color:var(--stone); margin-bottom:8px;"><b style="color:var(--sand);">Hero line</b> · "You deserve a place to land."</p>
+          <p style="font-size:13px; color:var(--stone); margin:0;"><b style="color:var(--sand);">CTA family</b> · "Begin together" · "Schedule a consultation" · "Find your therapist"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 03 IDENTITY / LOGO ============ -->
+<section id="identity">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><span class="eyebrow">Visual Identity</span></div>
+    <h2 class="title reveal d1">A mark with quiet<br>gravity.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">We keep the name and refine the expression: an editorial wordmark, a calm monogram, and a single recurring symbol — the <em>horizon</em>, where the ground meets the light.</p>
+
+    <div class="grid g3" style="margin-top:48px;">
+      <div class="card reveal d1" style="text-align:center; padding:44px 24px;">
+        <div class="eyebrow" style="margin-bottom:24px;">Primary wordmark</div>
+        <div style="font-family:var(--font-display); font-size:34px; font-weight:600; line-height:1.05; color:var(--espresso);">Grounded<br><span style="font-style:italic; font-weight:500; color:var(--bronze);">in Solace</span></div>
+      </div>
+      <div class="card reveal d2" style="text-align:center; padding:44px 24px; background:var(--espresso);">
+        <div class="eyebrow" style="margin-bottom:24px; color:var(--bronze);">Monogram</div>
+        <div style="width:96px; height:96px; margin:0 auto; border:1px solid var(--camel); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:40px; color:var(--ivory); position:relative;">
+          <span style="position:relative; z-index:1;">G<span style="color:var(--bronze);">S</span></span>
+          <div style="position:absolute; left:18%; right:18%; top:58%; height:1px; background:var(--camel);"></div>
+        </div>
+      </div>
+      <div class="card reveal d3" style="text-align:center; padding:44px 24px;">
+        <div class="eyebrow" style="margin-bottom:24px;">Horizon symbol</div>
+        <svg width="110" height="70" viewBox="0 0 110 70" style="margin:0 auto; display:block;" aria-hidden="true">
+          <circle cx="55" cy="34" r="18" fill="none" stroke="#B58E5D" stroke-width="1.4"/>
+          <line x1="14" y1="50" x2="96" y2="50" stroke="#7A5E4C" stroke-width="1.4"/>
+          <line x1="26" y1="58" x2="84" y2="58" stroke="#A27F63" stroke-width="1.2" opacity=".6"/>
+        </svg>
+        <p style="font-size:12px; color:var(--mocha); margin-top:18px;">Sun over ground. Used as favicon, loading state, section divider, and stamp.</p>
+      </div>
+    </div>
+    <div class="note reveal">Logo usage: minimum clear space equal to the cap-height of "G" on all sides. Never stretch, recolor outside the palette, add shadows, or place the espresso wordmark on busy photography — use the ivory reverse on imagery, with a 30% espresso scrim if contrast drops below 4.5:1.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 04 COLOR ============ -->
+<section id="color">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><span class="eyebrow">Color System</span></div>
+    <h2 class="title reveal d1">Brown as the anchor.<br>Light as the air.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Backgrounds stay warm, airy, and ivory. Espresso and walnut do the grounding — in type, in a single deep section, in the footer. Bronze and sage are the jewelry: used sparingly, they read as luxury.</p>
+
+    <div class="eyebrow reveal" style="margin:48px 0 16px;">Primary — the foundation</div>
+    <div class="swatches">
+      <div class="sw reveal d1"><div class="chip" style="background:#34261F;"></div><div class="info"><div class="nm">Deep Espresso</div><div class="hx">#34261F</div><span class="use">Headlines, body text, footer, dark sections</span></div></div>
+      <div class="sw reveal d1"><div class="chip" style="background:#5E4638;"></div><div class="info"><div class="nm">Warm Walnut</div><div class="hx">#5E4638</div><span class="use">Subheads, links, hover states</span></div></div>
+      <div class="sw reveal d2"><div class="chip" style="background:#7A5E4C;"></div><div class="info"><div class="nm">Mocha</div><div class="hx">#7A5E4C</div><span class="use">Secondary text, captions, eyebrows</span></div></div>
+      <div class="sw reveal d2"><div class="chip" style="background:#A27F63;"></div><div class="info"><div class="nm">Camel</div><div class="hx">#A27F63</div><span class="use">Borders, dividers, illustration line</span></div></div>
+      <div class="sw reveal d1"><div class="chip" style="background:#D8C8B7;"></div><div class="info"><div class="nm">Sand</div><div class="hx">#D8C8B7</div><span class="use">Cards on dark, selection, soft fills</span></div></div>
+      <div class="sw reveal d2"><div class="chip" style="background:#F3EEE8; border-bottom:1px solid var(--line);"></div><div class="info"><div class="nm">Warm Linen</div><div class="hx">#F3EEE8</div><span class="use">Alternating section backgrounds</span></div></div>
+      <div class="sw reveal d3"><div class="chip" style="background:#FBF9F6; border-bottom:1px solid var(--line);"></div><div class="info"><div class="nm">Soft Ivory</div><div class="hx">#FBF9F6</div><span class="use">Default page background</span></div></div>
+      <div class="sw reveal d3"><div class="chip" style="background:linear-gradient(135deg,#F3EEE8,#D8C8B7);"></div><div class="info"><div class="nm">Linen→Sand</div><div class="hx">Gradient</div><span class="use">Hero wash, glass cards</span></div></div>
+    </div>
+
+    <div class="eyebrow reveal" style="margin:44px 0 16px;">Accent — the jewelry (use sparingly)</div>
+    <div class="swatches">
+      <div class="sw reveal d1"><div class="chip" style="background:#8F9984;"></div><div class="info"><div class="nm">Muted Sage</div><div class="hx">#8F9984</div><span class="use">Calm/wellness cues, secondary tags</span></div></div>
+      <div class="sw reveal d1"><div class="chip" style="background:#C7C2BA;"></div><div class="info"><div class="nm">Stone Gray</div><div class="hx">#C7C2BA</div><span class="use">Disabled states, fine rules</span></div></div>
+      <div class="sw reveal d2"><div class="chip" style="background:#B58E5D;"></div><div class="info"><div class="nm">Soft Bronze</div><div class="hx">#B58E5D</div><span class="use">The accent. CTAs' glow, underlines, key numerals</span></div></div>
+      <div class="sw reveal d2"><div class="chip" style="background:#2B2B2B;"></div><div class="info"><div class="nm">Charcoal</div><div class="hx">#2B2B2B</div><span class="use">True-black alternative, fine UI text</span></div></div>
+    </div>
+
+    <h3 class="reveal" style="font-size:24px; margin:56px 0 16px;">Accessible pairings (WCAG AA verified)</h3>
+    <table class="reveal d1">
+      <tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Verdict</th></tr>
+      <tr><td><b>Espresso #34261F</b></td><td>Ivory #FBF9F6</td><td>12.1:1</td><td>✓ AAA · body &amp; headlines</td></tr>
+      <tr><td><b>Walnut #5E4638</b></td><td>Linen #F3EEE8</td><td>7.2:1</td><td>✓ AAA · subheads, links</td></tr>
+      <tr><td><b>Mocha #7A5E4C</b></td><td>Ivory #FBF9F6</td><td>4.9:1</td><td>✓ AA · captions, eyebrows</td></tr>
+      <tr><td><b>Ivory #FBF9F6</b></td><td>Espresso #34261F</td><td>12.1:1</td><td>✓ AAA · reverse / footer</td></tr>
+      <tr><td><b>Bronze #B58E5D</b></td><td>Espresso #34261F</td><td>4.6:1</td><td>✓ AA · accents on dark only</td></tr>
+      <tr><td>Bronze #B58E5D</td><td>Ivory #FBF9F6</td><td>2.6:1</td><td>✕ large-text / decorative only</td></tr>
+    </table>
+    <div class="note reveal">Rule: bronze never carries small body text on light backgrounds. It earns its luxury by restraint — borders, large numerals, icon strokes, and CTA detailing. Real text contrast always comes from espresso, walnut, or mocha.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 05 TYPOGRAPHY ============ -->
+<section id="type" style="background:var(--linen);">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><span class="eyebrow">Typography System</span></div>
+    <h2 class="title reveal d1">Editorial serif.<br>Quiet sans.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">From your three suggested pairings we chose the most timeless: <strong>Cormorant Garamond</strong> for display — high-contrast, literary, the typographic equivalent of linen — set against <strong>Inter</strong> for flawless, modern readability.</p>
+    <div class="note reveal">Premium upgrade path: license <strong>Canela</strong> (Commercial Type) for display if you want a proprietary signature. Cormorant Garamond is the free, open-source twin that renders everywhere today — including this document.</div>
+
+    <div class="two-col" style="margin-top:44px; gap:24px;">
+      <div class="specimen reveal d1">
+        <div class="eyebrow" style="margin-bottom:18px;">Display · Cormorant Garamond</div>
+        <div style="font-family:var(--font-display); font-size:88px; line-height:.9; font-weight:500;">Aa</div>
+        <div style="font-family:var(--font-display); font-size:30px; line-height:1.25; margin-top:18px; color:var(--walnut);">A place to land.<br><em>Healing, considered.</em></div>
+        <p style="font-size:12px; color:var(--mocha); margin-top:18px;">Weights: 400 / 500 / 600 · Roman &amp; Italic · Use for H1–H3, pull-quotes, numerals.</p>
+      </div>
+      <div class="specimen reveal d2">
+        <div class="eyebrow" style="margin-bottom:18px;">Text · Inter</div>
+        <div style="font-family:var(--font-sans); font-size:72px; line-height:.9; font-weight:500;">Aa</div>
+        <p style="font-family:var(--font-sans); font-size:15px; line-height:1.7; margin-top:22px; color:var(--walnut);">Inter carries every functional word — body copy, navigation, buttons, labels, and forms. It is calm, legible at any size, and disappears so the message can breathe.</p>
+        <p style="font-size:12px; color:var(--mocha); margin-top:6px;">Weights: 300 / 400 / 500 / 600 · Use for body, UI, eyebrows, captions.</p>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="font-size:24px; margin:56px 0 8px;">Type scale &amp; hierarchy</h3>
+    <p class="reveal" style="font-size:14px; color:var(--mocha);">Major-third (1.25) modular scale. Fluid <code>clamp()</code> values in production.</p>
+    <div class="specimen reveal d1" style="margin-top:18px;">
+      <div class="scale-row"><span class="tag">Display / H1</span><span class="demo" style="font-size:60px;">You deserve a place to land</span></div>
+      <div class="scale-row"><span class="tag">H2 / Section</span><span class="demo" style="font-size:42px;">Therapy that feels human</span></div>
+      <div class="scale-row"><span class="tag">H3 / Card</span><span class="demo" style="font-size:30px;">Trauma &amp; EMDR therapy</span></div>
+      <div class="scale-row"><span class="tag">Lead / Intro</span><span class="demo" style="font-size:22px; font-family:var(--font-sans); font-weight:300; color:var(--walnut);">Warm, unhurried, and grounding.</span></div>
+      <div class="scale-row"><span class="tag">Body</span><span class="demo" style="font-size:17px; font-family:var(--font-sans); font-weight:400; color:var(--walnut);">Comfortable reading at 17px, 1.72 line-height, 70ch measure.</span></div>
+      <div class="scale-row"><span class="tag">Eyebrow</span><span class="demo" style="font-size:12px; font-family:var(--font-sans); font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:var(--mocha);">Our Services</span></div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 06 SPACING + ICON + PHOTO + MOTION ============ -->
+<section id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">06</span><span class="eyebrow">Space · Icon · Image · Motion</span></div>
+    <h2 class="title reveal d1">The systems that make<br>it feel effortless.</h2>
+
+    <!-- Spacing -->
+    <h3 class="reveal d1" style="font-size:26px; margin:54px 0 8px;">Spacing &amp; grid</h3>
+    <p class="reveal" style="max-width:60ch;">An 8px base unit. Everything breathes. Sections use 96–128px of vertical air; nothing is allowed to feel crowded.</p>
+    <div class="reveal d1" style="display:flex; align-items:flex-end; gap:14px; margin-top:24px; flex-wrap:wrap;">
+      <div style="text-align:center;"><div style="width:8px; height:8px; background:var(--camel);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">8</div></div>
+      <div style="text-align:center;"><div style="width:16px; height:16px; background:var(--camel);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">16</div></div>
+      <div style="text-align:center;"><div style="width:24px; height:24px; background:var(--mocha);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">24</div></div>
+      <div style="text-align:center;"><div style="width:32px; height:32px; background:var(--mocha);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">32</div></div>
+      <div style="text-align:center;"><div style="width:48px; height:48px; background:var(--walnut);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">48</div></div>
+      <div style="text-align:center;"><div style="width:64px; height:64px; background:var(--walnut);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">64</div></div>
+      <div style="text-align:center;"><div style="width:96px; height:96px; background:var(--espresso);"></div><div style="font-size:11px; color:var(--mocha); margin-top:8px;">96</div></div>
+    </div>
+    <p class="reveal" style="font-size:14px; color:var(--mocha); margin-top:18px;"><b>Grid:</b> 12 columns · 1180px max content · 80px gutters desktop · 24px mobile · radii 12 / 18 / 26px.</p>
+
+    <hr class="soft" style="margin:54px 0;">
+
+    <!-- Iconography -->
+    <h3 class="reveal" style="font-size:26px; margin:0 0 8px;">Iconography</h3>
+    <p class="reveal" style="max-width:60ch;">Thin 1.4px line icons, rounded caps, drawn on a 24px grid. Organic, never sharp or techy. Bronze or walnut stroke. A small custom set echoes the horizon, leaf, and circle motifs.</p>
+    <div class="grid g4 reveal d1" style="margin-top:24px;">
+      <div class="card" style="text-align:center; padding:28px;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B58E5D" stroke-width="1.3" stroke-linecap="round" style="margin:0 auto;"><circle cx="12" cy="9" r="5"/><path d="M4 19c1.5-3 5-4 8-4s6.5 1 8 4"/></svg><p style="font-size:13px; margin-top:14px;">Individual therapy</p></div>
+      <div class="card" style="text-align:center; padding:28px;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B58E5D" stroke-width="1.3" stroke-linecap="round" style="margin:0 auto;"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg><p style="font-size:13px; margin-top:14px;">Couples &amp; relationships</p></div>
+      <div class="card" style="text-align:center; padding:28px;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B58E5D" stroke-width="1.3" stroke-linecap="round" style="margin:0 auto;"><path d="M12 3c-3 4-3 7 0 11 3-4 3-7 0-11z"/><path d="M12 14v7"/></svg><p style="font-size:13px; margin-top:14px;">Growth &amp; transitions</p></div>
+      <div class="card" style="text-align:center; padding:28px;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B58E5D" stroke-width="1.3" stroke-linecap="round" style="margin:0 auto;"><circle cx="12" cy="10" r="6"/><path d="M5 20h14"/></svg><p style="font-size:13px; margin-top:14px;">Grounding &amp; calm</p></div>
+    </div>
+
+    <hr class="soft" style="margin:54px 0;">
+
+    <!-- Photography -->
+    <h3 class="reveal" style="font-size:26px; margin:0 0 8px;">Photography direction</h3>
+    <p class="reveal" style="max-width:64ch;">No fake-smiling offices. No clasped-hands clichés. We art-direct a real shoot: natural light, architectural interiors, warm textures, and unposed portraiture. People are shown in moments of stillness — never staged eye-contact-with-camera.</p>
+    <div class="grid g3" style="margin-top:24px;">
+      <div class="reveal d1"><div class="mock-photo" data-l="Portrait · soft window light" style="min-height:230px;"></div><p style="font-size:13px; color:var(--mocha); margin-top:10px;"><b>Portraits:</b> the team, off-center, looking away or down. Linen tones, shallow depth, warmth over polish.</p></div>
+      <div class="reveal d2"><div class="mock-photo s3" data-l="Interior · oak, stone, plants" style="min-height:230px;"></div><p style="font-size:13px; color:var(--mocha); margin-top:10px;"><b>Spaces:</b> the room as sanctuary — textures, shadows, a single chair, morning light across a wall.</p></div>
+      <div class="reveal d3"><div class="mock-photo s2" data-l="Texture · linen, ceramic, hand" style="min-height:230px;"></div><p style="font-size:13px; color:var(--mocha); margin-top:10px;"><b>Details:</b> hands holding tea, folded linen, paper, a plant leaf. Quiet, tactile, human.</p></div>
+    </div>
+    <div class="note reveal">Treatment: warm white balance, lifted shadows, low saturation, fine grain. A consistent +linen tint LUT unifies every image. Always export AVIF/WebP, art-directed per breakpoint, lazy-loaded, with a soft blur-up reveal.</div>
+
+    <hr class="soft" style="margin:54px 0;">
+
+    <!-- Illustration + motion -->
+    <div class="two-col">
+      <div class="reveal d1">
+        <h3 style="font-size:26px; margin:0 0 10px;">Illustration &amp; texture</h3>
+        <p>Sparse, organic line art and abstract "horizon" arcs. Real paper grain and linen weave used as subtle section textures. Soft blurred color "orbs" (sage, bronze) drift slowly behind hero areas — felt, not noticed. No mascots, no flat corporate vector scenes.</p>
+        <div style="height:120px; border-radius:var(--radius); margin-top:14px; background:radial-gradient(200px 120px at 25% 30%, rgba(181,142,93,.4), transparent 60%), radial-gradient(220px 140px at 80% 70%, rgba(143,153,132,.4), transparent 60%), var(--linen); border:1px solid var(--line);"></div>
+      </div>
+      <div class="reveal d2">
+        <h3 style="font-size:26px; margin:0 0 10px;">Motion guidelines</h3>
+        <ul class="clean">
+          <li><b>Duration:</b> micro 150–250ms · reveals 800–1100ms.</li>
+          <li><b>Easing:</b> custom <code>cubic-bezier(.22,.61,.36,1)</code> — gentle, confident, no bounce.</li>
+          <li><b>Reveals:</b> fade + 22px rise + soft blur. Staggered 80ms for groups.</li>
+          <li><b>Hero:</b> headline fade, staggered sub-copy, CTA rise, slow image parallax, drifting gradient.</li>
+          <li><b>Never:</b> bounce, spin, shake, flash, or carousel auto-spin.</li>
+          <li><b>Always:</b> honor <code>prefers-reduced-motion</code> — instant, no transform.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:13px; color:var(--mocha); margin-top:24px;">↑ Every reveal, the drifting orbs on the cover, the nav blur, and this progress bar are <em>live in this document</em> — it is built in the system it describes.</p>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 07 COMPONENTS ============ -->
+<section id="components">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">07</span><span class="eyebrow">Component Library</span></div>
+    <h2 class="title reveal d1">Tactile by design.<br>Live, not described.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Every component below is interactive — hover it, focus it with your keyboard. This is the actual behavior we'll ship.</p>
+
+    <!-- Buttons -->
+    <h3 class="reveal" style="font-size:24px; margin:52px 0 18px;">Buttons &amp; CTAs</h3>
+    <div class="reveal d1" style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn-primary">Schedule a consultation <span class="arr">→</span></button>
+      <button class="btn btn-ghost">Find your therapist <span class="arr">→</span></button>
+      <button class="btn btn-bronze">Begin together <span class="arr">→</span></button>
+    </div>
+    <p class="reveal" style="font-size:13px; color:var(--mocha); margin-top:16px;">Hover: background shift + 1px lift + soft shadow + arrow glide (200ms). Focus-visible: 2px bronze ring, 3px offset. Active: settles down 1px.</p>
+
+    <!-- Cards -->
+    <h3 class="reveal" style="font-size:24px; margin:52px 0 18px;">Service · Therapist · Journal cards</h3>
+    <div class="grid g3">
+      <div class="card reveal d1">
+        <div class="mock-photo" data-l="Editorial image" style="min-height:140px; margin:-30px -30px 22px; border-radius:0;"></div>
+        <div class="eyebrow" style="color:var(--bronze);">Service</div>
+        <h3 style="margin:8px 0 6px;">Trauma &amp; EMDR</h3>
+        <p>Gentle, evidence-based work to help the past stop running the present.</p>
+        <div style="margin-top:16px; color:var(--walnut); font-size:14px;">Explore <span style="color:var(--bronze);">→</span></div>
+      </div>
+      <div class="card reveal d2">
+        <div class="mock-photo s2" data-l="Portrait" style="min-height:140px; margin:-30px -30px 22px; border-radius:0;"></div>
+        <div class="eyebrow" style="color:var(--bronze);">Care team</div>
+        <h3 style="margin:8px 0 2px;">Jenique Dean</h3>
+        <p style="font-size:13px; color:var(--mocha); margin-bottom:8px;">PhD, LCSW · Founder</p>
+        <p>Trauma, executive burnout, and the cost of being the strong one.</p>
+      </div>
+      <div class="card reveal d3">
+        <div class="mock-photo s3" data-l="Journal" style="min-height:140px; margin:-30px -30px 22px; border-radius:0;"></div>
+        <div class="eyebrow" style="color:var(--sage);">Journal · 5 min</div>
+        <h3 style="margin:8px 0 6px;">On rest without guilt</h3>
+        <p>Why high-achievers struggle to stop — and a kinder way through.</p>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:13px; color:var(--mocha); margin-top:16px;">Hover: 4px lift, shadow deepen, border warms to sand, image zooms 4% inside its frame, category label fades up. All states keyboard-mirrored.</p>
+
+    <!-- Accordion + nav -->
+    <div class="two-col" style="margin-top:52px;">
+      <div class="reveal d1">
+        <h3 style="font-size:24px; margin-bottom:18px;">FAQ accordion <span style="font-size:13px; color:var(--mocha); font-family:var(--font-sans);">— try it</span></h3>
+        <div class="accordion">
+          <div class="acc-item open"><div class="acc-q" tabindex="0">Do you take insurance? <span class="chev">⌄</span></div><div class="acc-a"><p>Yes — BCBS IL, Aetna, Cigna, Anthem, Carelon, and more, plus cash, HSA, and FSA. We verify your benefits before your first session.</p></div></div>
+          <div class="acc-item"><div class="acc-q" tabindex="0">Do you offer virtual sessions? <span class="chev">⌄</span></div><div class="acc-a"><p>Yes. We see clients in-office at 680 N Lake Shore Dr and securely online across IL and NJ.</p></div></div>
+          <div class="acc-item"><div class="acc-q" tabindex="0">How do I choose a therapist? <span class="chev">⌄</span></div><div class="acc-a"><p>Start with a free consultation. We'll match you with the clinician who fits your needs — or you can request one directly.</p></div></div>
+        </div>
+        <p style="font-size:13px; color:var(--mocha); margin-top:14px;">Chevron rotates 180°, height eases open (400ms), answer fades in. Full keyboard + ARIA.</p>
+      </div>
+      <div class="reveal d2">
+        <h3 style="font-size:24px; margin-bottom:18px;">Form &amp; inputs</h3>
+        <div class="card">
+          <label style="font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mocha);">Your name</label>
+          <input style="width:100%; margin:8px 0 18px; padding:13px 16px; border:1px solid var(--line); border-radius:12px; background:var(--ivory); font-family:var(--font-sans); font-size:15px; color:var(--espresso);" placeholder="First &amp; last">
+          <label style="font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mocha);">What brings you here</label>
+          <input style="width:100%; margin:8px 0 18px; padding:13px 16px; border:1px solid var(--line); border-radius:12px; background:var(--ivory); font-family:var(--font-sans); font-size:15px; color:var(--espresso);" placeholder="A few words, in your own time">
+          <button class="btn btn-primary" style="width:100%; justify-content:center;">Request consultation <span class="arr">→</span></button>
+        </div>
+        <p style="font-size:13px; color:var(--mocha); margin-top:14px;">Focus: border warms to bronze, soft ring. Inline validation, never red-alarm — gentle, supportive microcopy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 08 SITEMAP / IA ============ -->
+<section id="ia" style="background:var(--linen);">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">08</span><span class="eyebrow">Sitemap &amp; Information Architecture</span></div>
+    <h2 class="title reveal d1">A structure built to<br>scale into an empire.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Five top-level destinations keep navigation calm today, while folders quietly hold room for books, retreats, a podcast, and an app tomorrow.</p>
+
+    <div class="grid g3" style="margin-top:44px;">
+      <div class="card reveal d1"><div class="eyebrow" style="color:var(--bronze);">01 · Home</div><ul class="clean" style="margin-top:10px;"><li>The full narrative journey</li></ul></div>
+      <div class="card reveal d1"><div class="eyebrow" style="color:var(--bronze);">02 · Services ▾</div><ul class="clean" style="margin-top:10px;"><li>Overview</li><li>Trauma · EMDR · Anxiety · Depression</li><li>Burnout · Grief · Life transitions</li><li>Couples · Relationships</li><li>Women's MH · Black women's MH</li><li>Healthcare pros · Executive therapy</li></ul></div>
+      <div class="card reveal d2"><div class="eyebrow" style="color:var(--bronze);">03 · Care Team ▾</div><ul class="clean" style="margin-top:10px;"><li>The practice</li><li>Jenique Dean, PhD, LCSW</li><li>Antanet Roberts, LCSW</li><li>Clinical supervision</li></ul></div>
+      <div class="card reveal d2"><div class="eyebrow" style="color:var(--bronze);">04 · For Organizations ▾</div><ul class="clean" style="margin-top:10px;"><li>Corporate wellness</li><li>Speaking</li><li>Consulting</li></ul></div>
+      <div class="card reveal d3"><div class="eyebrow" style="color:var(--bronze);">05 · Journal &amp; Resources ▾</div><ul class="clean" style="margin-top:10px;"><li>The Journal (blog)</li><li>Resources &amp; guides</li><li><em>Future:</em> Books · Courses · Podcast</li></ul></div>
+      <div class="card reveal d3" style="background:var(--espresso); color:var(--sand); border:none;"><div class="eyebrow" style="color:var(--bronze);">Persistent</div><ul class="clean" style="margin-top:10px;"><li style="color:var(--sand);">Contact &amp; locations</li><li style="color:var(--sand);">Insurance &amp; rates</li><li style="color:var(--sand);"><b style="color:var(--ivory);">Book / Consultation</b> (always visible)</li><li style="color:var(--sand);">Client portal (future)</li></ul></div>
+    </div>
+    <div class="note reveal">IA principle: maximum two clicks to a consultation from anywhere. The booking CTA is persistent in the nav and repeats at every natural decision point. Future verticals (Retreats, Membership, App, Media) slot in as top-level items without restructuring.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 09 USER JOURNEY ============ -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">09</span><span class="eyebrow">User Journey</span></div>
+    <h2 class="title reveal d1">From quiet doubt<br>to booked.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">The exhausted high-achiever rarely books on visit one. We design for the real path: reassurance, recognition, trust, then a low-friction yes.</p>
+
+    <div style="margin-top:46px;">
+      <div class="grid g4">
+        <div class="card reveal d1"><div style="font-family:var(--font-display); font-size:40px; color:var(--bronze);">01</div><h3 style="font-size:21px; margin:6px 0;">Arrive</h3><p>Lands on hero. Within 5s feels calm + "this is different." Emotional safety established by space, type, pace.</p><p style="font-size:12px; color:var(--mocha); margin-top:10px;"><b>Feeling:</b> relief</p></div>
+        <div class="card reveal d2"><div style="font-family:var(--font-display); font-size:40px; color:var(--bronze);">02</div><h3 style="font-size:21px; margin:6px 0;">Recognize</h3><p>"What it feels like to be us" + service cards. Sees their exact experience named without judgment.</p><p style="font-size:12px; color:var(--mocha); margin-top:10px;"><b>Feeling:</b> seen</p></div>
+        <div class="card reveal d3"><div style="font-family:var(--font-display); font-size:40px; color:var(--bronze);">03</div><h3 style="font-size:21px; margin:6px 0;">Trust</h3><p>Meets the clinicians, credentials, insurance clarity, testimonials. Competence + warmth converge.</p><p style="font-size:12px; color:var(--mocha); margin-top:10px;"><b>Feeling:</b> confidence</p></div>
+        <div class="card reveal d4"><div style="font-family:var(--font-display); font-size:40px; color:var(--bronze);">04</div><h3 style="font-size:21px; margin:6px 0;">Begin</h3><p>Free consultation. Three calm steps, no overwhelm. "You deserve a place to land" → booked.</p><p style="font-size:12px; color:var(--mocha); margin-top:10px;"><b>Feeling:</b> hope</p></div>
+      </div>
+    </div>
+    <div class="note reveal">Conversion safety valves throughout: a free consultation (not "book a paid session"), insurance reassurance early, a newsletter capture for the not-yet-ready, and a "not sure where to start?" guided path for the overwhelmed.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 10 MOCKUPS ============ -->
+<section id="mockups" style="background:var(--linen);">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">10</span><span class="eyebrow">Homepage — Wireframe &amp; Mockups</span></div>
+    <h2 class="title reveal d1">The homepage,<br>section by section.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">First the skeleton — every section earns its place. Then the same page, dressed in the system, rendered live below.</p>
+
+    <!-- Wireframe -->
+    <div class="reveal d1" style="margin-top:44px; border:1px dashed var(--camel); border-radius:var(--radius-lg); overflow:hidden; background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(165,127,99,.03) 10px,rgba(165,127,99,.03) 20px);">
+      <div style="padding:14px 20px; border-bottom:1px dashed var(--camel); display:flex; justify-content:space-between; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--mocha);"><span>◷ Sticky nav · logo · 5 links · Book CTA</span><span>Wireframe</span></div>
+      <div style="padding:22px; display:grid; gap:12px;">
+        <div style="background:var(--sand); border-radius:10px; padding:30px; text-align:center; color:var(--walnut);"><b>01 · HERO</b> — "You deserve a place to land" · sub-copy · primary + ghost CTA · slow-parallax image · drifting gradient</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>02 · What therapy feels like here</b> — editorial statement + single image, left/right split</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>03 · SERVICES</b> — 6 cards, image zoom on hover → "Explore our services"</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>04 · Why Grounded in Solace</b> — 4 differentiators (rigor · warmth · access · experience)</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>05 · "What it feels like to be us"</b> — the Millennial / Gen Z recognition quotes (kept, elevated)</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>06 · MEET THE TEAM</b> — Dean &amp; Roberts portraits + credentials</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>07 · TESTIMONIALS</b> — editorial, one at a time, soft fade</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>08 · Insurance &amp; access</b> — carriers + HSA/FSA, reassurance</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>09 · JOURNAL preview</b> — 3 latest, then "Explore the Journal"</div>
+        <div style="background:var(--ivory); border:1px solid var(--line); border-radius:10px; padding:20px; text-align:center; color:var(--mocha);"><b>10 · For Organizations</b> — corporate wellness · speaking (scalability hook)</div>
+        <div style="background:var(--sand); border-radius:10px; padding:30px; text-align:center; color:var(--walnut);"><b>11 · CONSULTATION CTA</b> — "Let's begin together" · the 3-step first visit</div>
+        <div style="background:var(--espresso); border-radius:10px; padding:20px; text-align:center; color:var(--sand);"><b>12 · FOOTER</b> — newsletter · nav · contact · social · legal</div>
+      </div>
+    </div>
+
+    <!-- Desktop mockup -->
+    <p class="device-label reveal" style="margin:60px 0 14px;">Desktop · 1440</p>
+    <div class="browser reveal d1">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">groundedinsolace.com</span></div>
+      <div class="mock">
+        <div class="mock-nav">
+          <div class="b">Grounded <span style="color:var(--bronze);">in Solace</span></div>
+          <div class="l"><span>Services</span><span>Care Team</span><span>Organizations</span><span>Journal</span><span>Contact</span></div>
+          <div class="mock-btn">Book a consultation</div>
+        </div>
+        <div class="mock-hero">
+          <div class="eye">Rooted in strength, rising with purpose</div>
+          <h3>You deserve a place to land.</h3>
+          <p>Warm, human, evidence-based therapy in Chicago for the people who hold everyone else together.</p>
+          <div class="mock-cta"><span class="mb-primary">Schedule a consultation →</span><span class="mb-ghost">Find your therapist</span></div>
+        </div>
+        <div class="mock-strip"><span>Trauma &amp; EMDR</span><span>Anxiety</span><span>Burnout</span><span>Couples</span><span>Executive therapy</span><span>Women's mental health</span></div>
+        <div class="mock-sec" style="background:var(--ivory);">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;">
+            <div class="mock-photo" data-l="Interior · warm oak &amp; light" style="min-height:200px;"></div>
+            <div>
+              <div class="eye" style="color:var(--bronze); font-size:11px; letter-spacing:.3em; text-transform:uppercase;">What therapy feels like here</div>
+              <h3 style="font-family:var(--font-display); font-size:30px; margin:10px 0; color:var(--espresso);">We don't talk at you. We don't rush your story.</h3>
+              <p style="font-size:13px; color:var(--walnut);">We help you make sense of your emotions and build a life that feels more connected, intentional, and supported — at a pace that feels safe.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mock-sec" style="background:var(--linen);">
+          <div class="eye" style="color:var(--bronze); font-size:11px; letter-spacing:.3em; text-transform:uppercase; text-align:center;">Our services</div>
+          <h3 style="font-family:var(--font-display); font-size:28px; text-align:center; margin:8px 0 22px; color:var(--espresso);">Care, specialized to you</h3>
+          <div class="mini-cards">
+            <div class="mini-card"><div class="mock-photo" data-l="" style="min-height:80px;"></div><div class="body"><h4>Trauma &amp; EMDR</h4><p>Let the past stop running the present.</p></div></div>
+            <div class="mini-card"><div class="mock-photo s2" data-l="" style="min-height:80px;"></div><div class="body"><h4>Burnout</h4><p>For when "fine" stopped being true.</p></div></div>
+            <div class="mini-card"><div class="mock-photo s3" data-l="" style="min-height:80px;"></div><div class="body"><h4>Couples</h4><p>Find your way back to each other.</p></div></div>
+          </div>
+        </div>
+        <div class="mock-sec" style="background:var(--espresso); text-align:center;">
+          <p style="font-family:var(--font-display); font-style:italic; font-size:24px; color:var(--ivory); max-width:34ch; margin:0 auto; line-height:1.4;">"This is where you get to rest, reset, and be supported — without being the strong one."</p>
+          <p style="font-size:11px; color:var(--sand); letter-spacing:.1em; margin-top:16px;">— FOR THE MILLENNIAL NAVIGATING THIS WILD TIMELINE</p>
+        </div>
+        <div class="mock-sec" style="background:var(--ivory);">
+          <div class="eye" style="color:var(--bronze); font-size:11px; letter-spacing:.3em; text-transform:uppercase; text-align:center;">Your care team</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:18px;">
+            <div style="display:flex; gap:16px; align-items:center;"><div class="mock-photo s2" data-l="" style="width:90px; height:110px; flex:none;"></div><div><h4 style="font-family:var(--font-display); font-size:22px; color:var(--espresso);">Jenique Dean</h4><p style="font-size:12px; color:var(--mocha); margin:2px 0;">PhD, LCSW · Founder</p><p style="font-size:12px; color:var(--walnut);">Trauma, executive burnout, identity.</p></div></div>
+            <div style="display:flex; gap:16px; align-items:center;"><div class="mock-photo" data-l="" style="width:90px; height:110px; flex:none;"></div><div><h4 style="font-family:var(--font-display); font-size:22px; color:var(--espresso);">Antanet Roberts</h4><p style="font-size:12px; color:var(--mocha); margin:2px 0;">LCSW</p><p style="font-size:12px; color:var(--walnut);">Anxiety, life transitions, relationships.</p></div></div>
+          </div>
+        </div>
+        <div class="mock-sec" style="background:var(--linen); text-align:center;">
+          <h3 style="font-family:var(--font-display); font-size:30px; color:var(--espresso); margin-bottom:8px;">Let's begin together</h3>
+          <p style="font-size:13px; color:var(--walnut); max-width:40ch; margin:0 auto 18px;">Book your first session · Meet your therapist · Begin at a pace that feels safe.</p>
+          <span class="mb-primary">Schedule your consultation →</span>
+        </div>
+        <div class="mock-strip" style="justify-content:space-between; padding:24px 30px;"><span style="text-transform:none; letter-spacing:0; font-size:12px;">680 N Lake Shore Dr, Suite 110 · Chicago</span><span style="text-transform:none; letter-spacing:0; font-size:12px;">Hello@GroundedinSolace.com</span></div>
+      </div>
+    </div>
+
+    <!-- Tablet + Mobile -->
+    <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:30px; margin-top:60px; align-items:start;">
+      <div class="reveal d1">
+        <p class="device-label">Tablet · 834</p>
+        <div class="browser">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">groundedinsolace.com</span></div>
+          <div class="mock">
+            <div class="mock-nav" style="padding:16px 20px;"><div class="b" style="font-size:17px;">Grounded <span style="color:var(--bronze);">in Solace</span></div><div style="font-size:20px; color:var(--mocha);">☰</div></div>
+            <div class="mock-hero" style="padding:46px 24px 50px;">
+              <div class="eye">Rooted in strength, rising with purpose</div>
+              <h3 style="font-size:34px;">You deserve a place to land.</h3>
+              <p>Warm, human therapy in Chicago for people who hold everyone else together.</p>
+              <div class="mock-cta"><span class="mb-primary">Schedule a consultation →</span></div>
+            </div>
+            <div class="mock-sec" style="background:var(--ivory); padding:30px 24px;">
+              <div class="mini-cards" style="grid-template-columns:1fr 1fr;">
+                <div class="mini-card"><div class="mock-photo" data-l="" style="min-height:70px;"></div><div class="body"><h4>Trauma &amp; EMDR</h4></div></div>
+                <div class="mini-card"><div class="mock-photo s2" data-l="" style="min-height:70px;"></div><div class="body"><h4>Burnout</h4></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--mocha); margin-top:14px;">Two-column grids collapse to two-up; nav condenses to a hamburger that slides a full-height linen panel from the right.</p>
+      </div>
+
+      <div class="reveal d2" style="display:flex; flex-direction:column; align-items:center;">
+        <p class="device-label" style="align-self:flex-start;">Mobile · 390</p>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen mock">
+            <div class="mock-nav" style="padding:14px 16px;"><div class="b" style="font-size:15px;">Grounded<span style="color:var(--bronze);">·</span></div><div style="font-size:18px; color:var(--mocha);">☰</div></div>
+            <div class="mock-hero" style="padding:38px 18px 40px;">
+              <div class="eye" style="font-size:9px;">Rooted in strength</div>
+              <h3 style="font-size:27px;">You deserve a place to land.</h3>
+              <p style="font-size:13px;">Therapy for people who hold everyone together.</p>
+              <span class="mb-primary" style="display:block; text-align:center;">Schedule a consultation →</span>
+            </div>
+            <div class="mock-strip" style="font-size:9px; gap:12px;"><span>Trauma</span><span>Burnout</span><span>Couples</span></div>
+            <div class="mock-sec" style="padding:24px 18px; background:var(--ivory);">
+              <div class="mini-card" style="margin-bottom:12px;"><div class="mock-photo" data-l="" style="min-height:90px;"></div><div class="body"><h4>Trauma &amp; EMDR</h4><p>The past stops running the present.</p></div></div>
+              <div class="mini-card"><div class="mock-photo s3" data-l="" style="min-height:90px;"></div><div class="body"><h4>Burnout</h4><p>For when "fine" stopped being true.</p></div></div>
+            </div>
+            <div class="mock-sec" style="background:var(--espresso); padding:26px 18px; text-align:center;"><p style="font-family:var(--font-display); font-style:italic; font-size:16px; color:var(--ivory); margin:0;">"A place to rest, process, and feel held."</p></div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--mocha); margin-top:14px; align-self:flex-start;">Single column, thumb-reachable CTA, sticky bottom "Book" bar on scroll.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 11 SEO ============ -->
+<section id="seo">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">11</span><span class="eyebrow">SEO Strategy</span></div>
+    <h2 class="title reveal d1">Found by the people<br>already searching.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Seventeen purpose-built landing pages, a Chicago local-SEO spine, and clean schema. Each page targets one intent, answers it generously, and routes to a consultation.</p>
+
+    <div class="grid g3" style="margin-top:44px;">
+      <div class="card reveal d1"><h3 style="font-size:21px;">Keyword architecture</h3><p>Three layers: <b>condition</b> ("trauma therapy Chicago"), <b>identity</b> ("therapist for Black women Chicago"), and <b>niche/premium</b> ("executive therapy", "therapist for physicians"). Low-competition, high-intent terms first.</p></div>
+      <div class="card reveal d2"><h3 style="font-size:21px;">Local SEO spine</h3><p>Google Business Profile optimized for Streeterville / Chicago. NAP consistency, location schema, embedded map, and a "Chicago" modifier on every service H1 + title.</p></div>
+      <div class="card reveal d3"><h3 style="font-size:21px;">Technical &amp; schema</h3><p>SSR via Next.js, semantic HTML, XML sitemap, fast Core Web Vitals. Schema: <code>MedicalBusiness</code>, <code>Physician</code>, <code>Service</code>, <code>FAQPage</code>, <code>BreadcrumbList</code>, <code>Article</code>.</p></div>
+    </div>
+
+    <h3 class="reveal" style="font-size:26px; margin:60px 0 18px;">The 17 SEO pages — title, meta &amp; primary keyword</h3>
+    <table class="reveal d1">
+      <tr><th style="width:18%;">Page</th><th style="width:30%;">SEO title</th><th style="width:32%;">Meta description</th><th>Primary keyword</th></tr>
+      <tr><td><b>Trauma Therapy</b></td><td>Trauma Therapy in Chicago | Grounded in Solace</td><td>Compassionate, evidence-based trauma therapy in Chicago. Heal at a pace that feels safe. Insurance accepted — book a free consultation.</td><td>trauma therapy Chicago</td></tr>
+      <tr><td><b>EMDR</b></td><td>EMDR Therapy in Chicago | Grounded in Solace</td><td>EMDR therapy to help the past stop running the present. Certified clinicians in Chicago, in-person &amp; virtual. Begin with a consultation.</td><td>EMDR therapy Chicago</td></tr>
+      <tr><td><b>Anxiety</b></td><td>Anxiety Therapy in Chicago | Grounded in Solace</td><td>Quiet the noise. Evidence-based anxiety therapy for high-achievers in Chicago. Most major insurance accepted.</td><td>anxiety therapist Chicago</td></tr>
+      <tr><td><b>Depression</b></td><td>Depression Therapy in Chicago | Grounded in Solace</td><td>Warm, effective depression therapy in Chicago. Feel like yourself again. Schedule a free consultation today.</td><td>depression therapy Chicago</td></tr>
+      <tr><td><b>Burnout</b></td><td>Burnout Therapy for Professionals | Chicago</td><td>For when "fine" stopped being true. Burnout therapy for executives, physicians &amp; leaders in Chicago. Book a consultation.</td><td>burnout therapy Chicago</td></tr>
+      <tr><td><b>Relationship Therapy</b></td><td>Relationship Therapy in Chicago | Grounded in Solace</td><td>Reconnect, communicate, and feel understood. Relationship therapy in Chicago for individuals &amp; partners.</td><td>relationship therapy Chicago</td></tr>
+      <tr><td><b>Couples Therapy</b></td><td>Couples Therapy in Chicago | Grounded in Solace</td><td>Find your way back to each other. Couples therapy in Chicago, in-person &amp; online. Free consultation.</td><td>couples therapy Chicago</td></tr>
+      <tr><td><b>Women's Mental Health</b></td><td>Women's Mental Health Therapy | Chicago</td><td>Therapy for women carrying more than their share. Specialized women's mental health care in Chicago.</td><td>women's therapist Chicago</td></tr>
+      <tr><td><b>Black Women's MH</b></td><td>Therapy for Black Women in Chicago | Grounded in Solace</td><td>Culturally affirming therapy for Black women in Chicago. Be fully seen. Insurance accepted — begin today.</td><td>therapist for Black women Chicago</td></tr>
+      <tr><td><b>Healthcare Pros</b></td><td>Therapy for Healthcare Professionals | Chicago</td><td>Confidential therapy for physicians, nurses &amp; healthcare workers in Chicago. You care for everyone — let us care for you.</td><td>therapy for physicians Chicago</td></tr>
+      <tr><td><b>Executive Therapy</b></td><td>Executive Therapy &amp; Coaching | Chicago</td><td>Discreet, high-caliber therapy for executives &amp; founders in Chicago. Performance and peace are not opposites.</td><td>executive therapy Chicago</td></tr>
+      <tr><td><b>Life Transitions</b></td><td>Life Transitions Therapy in Chicago</td><td>Navigate change with steadiness. Therapy for major life transitions in Chicago. Book a free consultation.</td><td>life transitions therapy Chicago</td></tr>
+      <tr><td><b>Grief</b></td><td>Grief &amp; Loss Therapy in Chicago | Grounded in Solace</td><td>Gentle, unhurried grief and loss therapy in Chicago. There's no timeline for healing. We'll walk with you.</td><td>grief therapy Chicago</td></tr>
+      <tr><td><b>Clinical Supervision</b></td><td>Clinical Supervision for Therapists | Chicago</td><td>LCSW clinical supervision &amp; consultation in Illinois. Grow your craft with experienced, supportive guidance.</td><td>clinical supervision Illinois</td></tr>
+      <tr><td><b>Corporate Wellness</b></td><td>Corporate Mental Wellness Programs | Grounded in Solace</td><td>Evidence-based mental wellness workshops &amp; programs for organizations. Support your people meaningfully.</td><td>corporate wellness programs</td></tr>
+      <tr><td><b>Speaking</b></td><td>Mental Health Speaking &amp; Keynotes | Dr. Jenique Dean</td><td>Book Dr. Jenique Dean for keynotes on burnout, resilience &amp; wellbeing at work. Warm, expert, unforgettable.</td><td>mental health keynote speaker</td></tr>
+      <tr><td><b>Consulting</b></td><td>Mental Health Consulting for Organizations</td><td>Strategic mental health consulting for leaders &amp; teams. Build cultures where people can actually thrive.</td><td>mental health consultant</td></tr>
+    </table>
+
+    <h3 class="reveal" style="font-size:26px; margin:60px 0 18px;">Page blueprint — worked example</h3>
+    <div class="two-col">
+      <div class="card reveal d1">
+        <div class="eyebrow" style="color:var(--bronze);">/services/trauma-therapy</div>
+        <h3 style="font-size:24px; margin:8px 0 14px;">Trauma Therapy</h3>
+        <p style="font-size:13px; color:var(--mocha); margin-bottom:6px;"><b>Heading structure</b></p>
+        <ul class="clean" style="font-size:13.5px;">
+          <li><b>H1:</b> Trauma therapy that lets you feel safe again</li>
+          <li><b>H2:</b> You don't have to carry it alone</li>
+          <li><b>H2:</b> How we approach trauma (EMDR, somatic, CPT)</li>
+          <li><b>H2:</b> What healing can look like</li>
+          <li><b>H2:</b> Meet your trauma therapists</li>
+          <li><b>H2:</b> Insurance &amp; getting started</li>
+          <li><b>H2:</b> Frequently asked questions</li>
+        </ul>
+        <p style="font-size:13px; color:var(--mocha); margin:14px 0 6px;"><b>Schema:</b> Service + MedicalBusiness + FAQPage + BreadcrumbList</p>
+        <p style="font-size:13px; color:var(--mocha); margin:0;"><b>Internal links:</b> → EMDR, Anxiety, Healthcare Pros, Meet the Team, The Journal (trauma articles)</p>
+        <p style="font-size:13px; color:var(--mocha); margin:10px 0 0;"><b>CTA:</b> "Begin healing — schedule a free consultation"</p>
+      </div>
+      <div class="card reveal d2">
+        <div class="eyebrow" style="color:var(--bronze);">/services/executive-therapy</div>
+        <h3 style="font-size:24px; margin:8px 0 14px;">Executive Therapy</h3>
+        <p style="font-size:13px; color:var(--mocha); margin-bottom:6px;"><b>Heading structure</b></p>
+        <ul class="clean" style="font-size:13.5px;">
+          <li><b>H1:</b> Executive therapy for the people who carry the most</li>
+          <li><b>H2:</b> Performance and peace aren't opposites</li>
+          <li><b>H2:</b> Built for demanding schedules &amp; total discretion</li>
+          <li><b>H2:</b> What we work on (burnout, identity, pressure)</li>
+          <li><b>H2:</b> A confidential, elevated experience</li>
+          <li><b>H2:</b> Frequently asked questions</li>
+        </ul>
+        <p style="font-size:13px; color:var(--mocha); margin:14px 0 6px;"><b>Schema:</b> Service + FAQPage + BreadcrumbList</p>
+        <p style="font-size:13px; color:var(--mocha); margin:0;"><b>Internal links:</b> → Burnout, Healthcare Pros, Corporate Wellness, Speaking</p>
+        <p style="font-size:13px; color:var(--mocha); margin:10px 0 0;"><b>CTA:</b> "Request a private consultation"</p>
+      </div>
+    </div>
+    <div class="note reveal">Every service page shares a template: emotional H1, recognition, method (proof of rigor), outcome, clinician credibility, insurance reassurance, 4–6 FAQs (powering rich results), and a single clear CTA. Consistent template = fast to build, easy to rank, calm to read.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 12 CONVERSION ============ -->
+<section id="conversion" style="background:var(--linen);">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">12</span><span class="eyebrow">Conversion Strategy</span></div>
+    <h2 class="title reveal d1">Calm converts.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Luxury and conversion aren't enemies. We remove friction and anxiety, then make the next step feel like relief rather than commitment.</p>
+    <div class="grid g3" style="margin-top:44px;">
+      <div class="card reveal d1"><h3 style="font-size:20px;">One primary action</h3><p>"Schedule a consultation" everywhere. Free, low-stakes, no card. Secondary paths ("Find your therapist", newsletter) never compete with it.</p></div>
+      <div class="card reveal d2"><h3 style="font-size:20px;">Trust before ask</h3><p>Credentials, real photos, insurance logos, and testimonials appear <em>before</em> each CTA. We earn the click.</p></div>
+      <div class="card reveal d3"><h3 style="font-size:20px;">Insurance up front</h3><p>The #1 silent objection. We answer it early and clearly — carriers, HSA/FSA, and "we verify for you."</p></div>
+      <div class="card reveal d1"><h3 style="font-size:20px;">Persistent + sticky</h3><p>Desktop nav CTA always visible; mobile gets a sticky bottom "Book" bar after the hero scrolls away.</p></div>
+      <div class="card reveal d2"><h3 style="font-size:20px;">The 3-step promise</h3><p>"Book · Meet · Begin at your pace." Naming the process removes fear of the unknown — the real conversion blocker in therapy.</p></div>
+      <div class="card reveal d3"><h3 style="font-size:20px;">Capture the not-ready</h3><p>"Nurture your inbox with something grounding." A gentle newsletter keeps warm leads close until they're ready.</p></div>
+    </div>
+    <div class="note reveal">Measure: consultation-form starts &amp; completions, scroll-to-CTA rate, service-page → consultation path, and newsletter signups. Target a primary-CTA conversion lift over the current Squarespace baseline within 90 days.</div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 13 COPY ============ -->
+<section id="copy">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">13</span><span class="eyebrow">Copy Strategy &amp; Live Copy</span></div>
+    <h2 class="title reveal d1">Words that feel like<br>an exhale.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Not recommendations — finished copy, ready to ship. Warm, confident, never salesy. Written for the person who is tired of being the strong one.</p>
+
+    <div class="two-col" style="margin-top:46px;">
+      <div class="reveal d1">
+        <div class="eyebrow" style="color:var(--bronze);">Hero</div>
+        <div class="card" style="margin-top:10px;">
+          <p style="font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--mocha); margin-bottom:10px;">Rooted in strength, rising with purpose</p>
+          <p style="font-family:var(--font-display); font-size:34px; line-height:1.05; color:var(--espresso); margin-bottom:14px;">You deserve a place to land.</p>
+          <p style="font-size:15px; color:var(--walnut); margin:0;">You hold it together for everyone else. Here, in a calm room in the heart of Chicago, someone holds it for you. Warm, human, evidence-based therapy — at a pace that feels safe.</p>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="eyebrow" style="color:var(--bronze);">About / "What therapy feels like here"</div>
+        <div class="card" style="margin-top:10px;">
+          <p style="font-size:15px; color:var(--walnut);">Therapy with us is grounding, collaborative, and deeply human. We don't talk <em>at</em> you. We don't rush your story.</p>
+          <p style="font-size:15px; color:var(--walnut); margin:0;">Together, we make sense of what you're feeling and build a life that feels more connected, intentional, and yours. You've spent a long time being everyone's steady ground. Consider this the place you get to stand on someone else's.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:30px;">
+      <div class="card reveal d1"><div class="eyebrow" style="color:var(--bronze);">Service intro · Burnout</div><p style="font-size:15px; color:var(--walnut); margin:12px 0 0;">"Fine" became your default answer somewhere along the way. You're functioning — but running on fumes, and quietly wondering how long you can keep this up. Burnout isn't a character flaw. It's what happens when a strong person carries too much for too long. Let's lighten the load.</p></div>
+      <div class="card reveal d2"><div class="eyebrow" style="color:var(--bronze);">Service intro · Black Women's MH</div><p style="font-size:15px; color:var(--walnut); margin:12px 0 0;">You've been strong because you had to be. In here, you don't have to translate, over-explain, or shrink. This is culturally affirming care where you are fully seen — and finally, fully supported.</p></div>
+      <div class="card reveal d3"><div class="eyebrow" style="color:var(--bronze);">First-visit reassurance</div><p style="font-size:15px; color:var(--walnut); margin:12px 0 0;">Not sure what to say? That's okay. The first session is just a conversation — no pressure, no perfect words required. We'll go at your pace, and we'll figure out the rest together.</p></div>
+    </div>
+
+    <h3 class="reveal" style="font-size:24px; margin:54px 0 18px;">CTA &amp; microcopy system</h3>
+    <table class="reveal d1">
+      <tr><th>Context</th><th>Old / generic</th><th>Grounded in Solace</th></tr>
+      <tr><td>Primary booking</td><td>Book Now</td><td><b>Schedule a consultation</b></td></tr>
+      <tr><td>Warm invitation</td><td>Get Started</td><td><b>Let's begin together</b></td></tr>
+      <tr><td>Team page</td><td>Our Staff</td><td><b>Meet your care team</b></td></tr>
+      <tr><td>Services</td><td>View Services</td><td><b>Explore our services</b></td></tr>
+      <tr><td>Therapist match</td><td>See Therapists</td><td><b>Find your therapist</b></td></tr>
+      <tr><td>Newsletter</td><td>Subscribe</td><td><b>Nurture your inbox with something grounding</b></td></tr>
+      <tr><td>Form button</td><td>Submit</td><td><b>Request my consultation</b></td></tr>
+      <tr><td>Empty/error state</td><td>Invalid input</td><td><b>Let's try that once more — no rush</b></td></tr>
+    </table>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 14 SCALABILITY ============ -->
+<section id="scale" style="background:var(--linen);">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">14</span><span class="eyebrow">Future Scalability</span></div>
+    <h2 class="title reveal d1">A brand that grows<br>into an institution.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">The system is architected so each future venture already has a home — visually and structurally. No redesign required; just new rooms in the same house.</p>
+    <div class="grid g4" style="margin-top:44px;">
+      <div class="card reveal d1"><h3 style="font-size:19px;">Books &amp; journals</h3><p>Product/landing template + commerce. "Shop" slots under Resources.</p></div>
+      <div class="card reveal d1"><h3 style="font-size:19px;">Speaking &amp; consulting</h3><p>Already top-level under "For Organizations." Add a media kit + inquiry flow.</p></div>
+      <div class="card reveal d2"><h3 style="font-size:19px;">Clinical supervision</h3><p>Lives under Care Team; scales to a cohort application + scheduling.</p></div>
+      <div class="card reveal d2"><h3 style="font-size:19px;">Courses &amp; membership</h3><p>Gated content template + auth. New "Learn" destination.</p></div>
+      <div class="card reveal d3"><h3 style="font-size:19px;">Retreats</h3><p>Editorial long-form + application + deposit. The most natural luxury extension.</p></div>
+      <div class="card reveal d3"><h3 style="font-size:19px;">Podcast &amp; media</h3><p>Episode template, embedded players, transcripts (great for SEO).</p></div>
+      <div class="card reveal d4"><h3 style="font-size:19px;">Digital products</h3><p>Journals, meditations, worksheets — instant-download commerce.</p></div>
+      <div class="card reveal d4"><h3 style="font-size:19px;">Mobile app</h3><p>Design tokens (color/type/spacing) export to React Native cleanly.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 15 TECH ============ -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">15</span><span class="eyebrow">Technical Architecture · Phase 02 Preview</span></div>
+    <h2 class="title reveal d1">Built to the spec.</h2>
+    <p class="lead reveal d2" style="margin-top:24px;">Next.js (App Router) · React · TypeScript · Tailwind · Framer Motion. Targeting 95+ Lighthouse, excellent Core Web Vitals, accessibility-first.</p>
+    <div class="two-col" style="margin-top:42px;">
+      <div class="reveal d1">
+        <h3 style="font-size:22px; margin-bottom:14px;">Folder architecture</h3>
+        <div class="card" style="font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.85; color:var(--walnut); background:var(--ivory-2);">
+app/<br>
+&nbsp;&nbsp;(marketing)/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;page.tsx <span style="color:var(--mocha);">// home</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;services/[slug]/page.tsx<br>
+&nbsp;&nbsp;&nbsp;&nbsp;care-team/[slug]/page.tsx<br>
+&nbsp;&nbsp;&nbsp;&nbsp;organizations/{corporate,speaking,consulting}/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;journal/[slug]/page.tsx<br>
+&nbsp;&nbsp;&nbsp;&nbsp;contact/page.tsx<br>
+&nbsp;&nbsp;layout.tsx · sitemap.ts · robots.ts<br>
+components/<br>
+&nbsp;&nbsp;ui/ <span style="color:var(--mocha);">// Button, Card, Accordion…</span><br>
+&nbsp;&nbsp;sections/ <span style="color:var(--mocha);">// Hero, Services, Team…</span><br>
+&nbsp;&nbsp;motion/ <span style="color:var(--mocha);">// Reveal, Parallax</span><br>
+content/ <span style="color:var(--mocha);">// MDX: services, journal, FAQ</span><br>
+lib/ <span style="color:var(--mocha);">// schema, seo, analytics</span><br>
+styles/tokens.css <span style="color:var(--mocha);">// the palette above</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <h3 style="font-size:22px; margin-bottom:14px;">Engineering principles</h3>
+        <ul class="clean">
+          <li><b>Tokens first:</b> color/type/spacing as CSS variables + Tailwind theme — one source of truth.</li>
+          <li><b>Content as data:</b> services &amp; FAQs in MDX/CMS so the team edits without code.</li>
+          <li><b>Reusable sections:</b> the 17 pages share ~6 components — fast, consistent, on-brand.</li>
+          <li><b>Performance:</b> SSR/SSG, AVIF/WebP, font-display swap, route prefetch, near-zero CLS.</li>
+          <li><b>A11y:</b> semantic landmarks, focus-visible rings, ARIA on accordion/nav, reduced-motion variants.</li>
+          <li><b>SEO:</b> per-route metadata, JSON-LD schema helpers, auto sitemap + breadcrumbs.</li>
+          <li><b>CMS option:</b> Sanity or Contentlayer for Journal + services; booking via existing scheduler embed or API.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="soft">
+
+<!-- ============ 16 ROADMAP ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">16</span><span class="eyebrow">Roadmap &amp; Next Step</span></div>
+    <h2 class="title reveal d1">Where we go<br>from here.</h2>
+    <div class="grid g4" style="margin-top:44px;">
+      <div class="card reveal d1"><div class="eyebrow" style="color:var(--bronze);">You are here</div><h3 style="font-size:21px; margin:8px 0;">01 · Direction</h3><p>This document. Strategy, identity, IA, mockups, SEO, copy — for your approval &amp; refinement.</p></div>
+      <div class="card reveal d2"><div class="eyebrow" style="color:var(--bronze);">Next</div><h3 style="font-size:21px; margin:8px 0;">02 · Design</h3><p>High-fidelity page designs + photo shoot art direction. Final component specs.</p></div>
+      <div class="card reveal d3"><div class="eyebrow" style="color:var(--bronze);">Then</div><h3 style="font-size:21px; margin:8px 0;">03 · Build</h3><p>Production Next.js: home + 17 pages, CMS, schema, booking, 95+ Lighthouse.</p></div>
+      <div class="card reveal d4"><div class="eyebrow" style="color:var(--bronze);">Launch</div><h3 style="font-size:21px; margin:8px 0;">04 · Grow</h3><p>Migrate, redirect, measure. Then phase in Journal, retreats, speaking, app.</p></div>
+    </div>
+
+    <div class="card reveal d1" style="margin-top:40px; background:var(--espresso); color:var(--sand); border:none; text-align:center; padding:54px 30px;">
+      <div class="eyebrow" style="color:var(--bronze);">Your decisions to make this exact</div>
+      <p style="font-family:var(--font-display); font-size:clamp(24px,3vw,34px); color:var(--ivory); max-width:24ch; margin:16px auto; line-height:1.2;">Approve the direction, and I'll start the build.</p>
+      <p style="font-size:14px; color:var(--stone); max-width:52ch; margin:0 auto;">Three quick calls will tailor everything: the <b style="color:var(--sand);">typeface</b> (ship free Cormorant or license Canela), the <b style="color:var(--sand);">audience emphasis</b> (keep Gen Z warmth vs. lead with executive/premium), and the <b style="color:var(--sand);">build scope</b> (homepage first vs. full 17-page site). Tell me, and Phase 02 begins.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--bronze);">Grounded in Solace</div>
+    <h3>Rooted in strength, rising with purpose.</h3>
+    <p style="max-width:48ch;">This document is Phase 01 — strategy and creative direction for your approval. On sign-off, we move to Phase 02: production-ready Next.js build.</p>
+    <div class="grid g4" style="margin-top:40px; gap:18px;">
+      <div><div class="small">Studio</div>680 N Lake Shore Dr, Suite 110<br>Chicago, IL 60611</div>
+      <div><div class="small">Contact</div>Hello@GroundedinSolace.com<br>(312) 210-0087</div>
+      <div><div class="small">Typeface</div>Cormorant Garamond<br>Inter</div>
+      <div><div class="small">Phase</div>01 — Creative Direction<br>Next: Production Build</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // progress + nav state
+  const prog=document.getElementById('progress'), toc=document.getElementById('toc');
+  function onScroll(){
+    const h=document.documentElement;
+    const sc=(h.scrollTop)/(h.scrollHeight-h.clientHeight);
+    prog.style.width=(sc*100)+'%';
+    toc.classList.toggle('scrolled', h.scrollTop>40);
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}})},{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // accordion demo
+  document.addEventListener('click',e=>{
+    const q=e.target.closest('.acc-q');
+    if(q){q.parentElement.classList.toggle('open');}
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenique Dean, PhD, LCSW, CADC | Grounded in Solace</title>
+<meta name="description" content="Jenique Dean, PhD, LCSW, CADC, is the founder and clinical director of Grounded in Solace in Chicago. An international psychologist, researcher, and crisis leader specializing in trauma, EMDR, addiction recovery, and identity.">
+<meta name="theme-color" content="#243021">
+<link rel="canonical" href="https://www.groundedinsolace.com/jenique">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#41523F; --forest-deep:#2E3A2B; --forest-noir:#243021; --fern:#5A6B50;
+    --sage:#8F9984; --bronze:#9A6A33; --bronze-soft:#B58E5D; --bronze-text:#7E5626; --bronze-on-dark:#D2AB76; --taupe:#C9BCA6;
+    --ink:#34261F; --walnut:#5E4638; --mocha:#7A5E4C; --sand:#D8C8B7; --stone:#C7C2BA;
+    --linen:#F3EEE8; --ivory:#FBF9F6; --ivory-2:#F7F3EE; --line:#E6DDD2; --line-soft:#EFE8DE;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+    --maxw:1200px; --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--ivory); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased; letter-spacing:.005em; overflow-x:hidden;}
+  body.locked{overflow:hidden;}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.5; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.02'/%3E%3C/svg%3E"); mix-blend-mode:multiply;}
+  ::selection{background:var(--sand); color:var(--ink);}
+  img{max-width:100%; display:block;}
+  h1,h2,h3,h4{font-family:var(--serif); font-weight:500; color:var(--ink); margin:0; line-height:1.04; letter-spacing:-.012em;}
+  p{margin:0 0 1.15em; max-width:64ch;}
+  a{color:var(--forest); text-decoration:none;}
+  .si{font-family:var(--serif); font-style:italic;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 48px; position:relative; z-index:2;}
+  @media(max-width:680px){.wrap{padding:0 24px;}}
+  .eyebrow{font-family:var(--sans); font-weight:500; font-size:12px; letter-spacing:.34em; text-transform:uppercase; color:var(--bronze-text);}
+
+  .skip{position:absolute; left:-999px; top:8px; z-index:200; background:var(--forest); color:#fff; padding:10px 18px; border-radius:8px;}
+  .skip:focus{left:16px;}
+
+  /* nav */
+  header.site{position:fixed; inset:0 0 auto 0; z-index:100; transition:padding .55s var(--ease);}
+  .navbar{max-width:var(--maxw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:80px; padding:0 48px; border:1px solid transparent; transition:all .55s var(--ease);}
+  header.site.scrolled{padding:12px 18px;}
+  header.site.scrolled .navbar{height:60px; max-width:1080px; background:rgba(251,249,246,.72); backdrop-filter:blur(20px) saturate(150%); -webkit-backdrop-filter:blur(20px) saturate(150%); border-color:var(--line); border-radius:999px; box-shadow:0 18px 44px -30px rgba(52,38,31,.55); padding:0 14px 0 26px;}
+  .brand{display:inline-flex; align-items:center; gap:10px;}
+  .brand-logo{height:50px; width:auto; transition:height .5s var(--ease);}
+  header.site.scrolled .brand-logo{height:40px;}
+  .brand-fallback{font-family:var(--serif); font-size:22px; font-weight:600; color:var(--forest);}
+  .brand-fallback em{color:var(--bronze); font-style:italic; font-weight:500;}
+  .navlinks{display:flex; align-items:center; gap:30px;}
+  .navlinks a{font-size:14px; color:var(--walnut); position:relative; padding:6px 0;}
+  .navlinks a::after{content:""; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--bronze); transition:width .4s var(--ease);}
+  .navlinks a:hover{color:var(--ink);} .navlinks a:hover::after{width:100%;}
+  .nav-cta{display:inline-flex; align-items:center; gap:9px; background:var(--forest); color:var(--ivory); padding:11px 22px; border-radius:999px; font-size:13.5px; transition:background .25s var(--ease), transform .25s var(--ease);}
+  .nav-cta:hover{background:var(--forest-deep); transform:translateY(-1px);}
+  .nav-cta .arr{transition:transform .25s var(--ease);} .nav-cta:hover .arr{transform:translateX(4px);}
+  @media(max-width:820px){.navlinks{display:none;}}
+
+  .btn{display:inline-flex; align-items:center; gap:11px; font-family:var(--sans); font-size:14.5px; letter-spacing:.02em; padding:15px 30px; border-radius:999px; cursor:pointer; border:1px solid transparent; transition:all .25s var(--ease);}
+  .btn .arr{transition:transform .25s var(--ease);} .btn:hover .arr{transform:translateX(5px);}
+  .btn-primary{background:var(--forest); color:var(--ivory);} .btn-primary:hover{background:var(--forest-deep); transform:translateY(-2px); box-shadow:0 20px 40px -18px rgba(46,58,43,.7);}
+  .btn-ghost{background:transparent; color:var(--forest); border-color:var(--forest);} .btn-ghost:hover{background:var(--forest); color:var(--ivory); transform:translateY(-2px);}
+  .btn-light{background:var(--ivory); color:var(--forest-deep);} .btn-light:hover{background:#fff; transform:translateY(-2px);}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--bronze); outline-offset:3px; border-radius:8px;}
+
+  .reveal{opacity:0; transform:translateY(24px); filter:blur(7px); transition:opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease);}
+  .reveal.in{opacity:1; transform:none; filter:none;}
+  .d1{transition-delay:.1s;}.d2{transition-delay:.22s;}.d3{transition-delay:.34s;}
+  .img-reveal{position:relative; overflow:hidden;}
+  .img-reveal .ph{clip-path:inset(0 0 100% 0); transform:scale(1.1); transition:clip-path 1.5s var(--ease), transform 2s var(--ease);}
+  .img-reveal.in .ph{clip-path:inset(0); transform:scale(1);}
+  @media(prefers-reduced-motion:reduce){.reveal,.img-reveal .ph{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important;} html{scroll-behavior:auto;}}
+
+  .ph{position:relative; overflow:hidden; width:100%; height:100%; background:linear-gradient(150deg,var(--fern),var(--forest) 60%,var(--forest-deep));}
+  .ph::after{content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.06'/%3E%3C/svg%3E"); mix-blend-mode:overlay;}
+  .ph.linen{background:linear-gradient(150deg,var(--linen),var(--sand) 55%,var(--taupe));}
+  .ph .cap{position:absolute; left:16px; bottom:14px; z-index:3; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:rgba(251,249,246,.82);}
+
+  section{padding:120px 0;} @media(max-width:680px){section{padding:80px 0;}}
+  .h2{font-size:clamp(32px,5vw,56px); line-height:1.02;}
+
+  /* hero */
+  .p-hero{padding:160px 0 110px;}
+  .p-hero-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:60px; align-items:center;}
+  @media(max-width:880px){.p-hero-grid{grid-template-columns:1fr; gap:40px;} .p-hero{padding:130px 0 70px;}}
+  .p-portrait{aspect-ratio:4/5; border-radius:30px; box-shadow:0 40px 90px -50px rgba(36,48,33,.7); order:2;}
+  @media(max-width:880px){.p-portrait{order:0; max-width:420px;}}
+  .p-hero .back{display:inline-block; font-size:13px; color:var(--mocha); margin-bottom:24px;}
+  .p-hero .back:hover{color:var(--forest);}
+  .p-hero h1{font-size:clamp(52px,8vw,104px); line-height:.94; margin:10px 0 6px;}
+  .p-hero .creds{font-size:15px; letter-spacing:.06em; color:var(--mocha); margin-bottom:22px;}
+  .p-hero .intro{font-size:20px; color:var(--walnut); font-weight:300; max-width:42ch;}
+  .p-hero .cta-row{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* pull quote */
+  .pull{background:var(--forest-noir); color:var(--ivory); text-align:center; padding:120px 0;}
+  .pull blockquote{font-family:var(--serif); font-size:clamp(30px,5vw,60px); line-height:1.18; max-width:18ch; margin:0 auto; font-weight:400;}
+  .pull .si{color:var(--bronze-on-dark);}
+  .pull .by{margin-top:30px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--bronze-on-dark);}
+
+  /* approach */
+  .approach-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:60px;}
+  @media(max-width:880px){.approach-grid{grid-template-columns:1fr; gap:28px;}}
+  .approach-grid p{font-size:18px; color:var(--walnut);}
+  .mods{list-style:none; padding:0; margin:24px 0 0;}
+  .mods li{padding:13px 0; border-bottom:1px solid var(--line); font-size:15px; color:var(--ink); display:flex; gap:14px; align-items:baseline;}
+  .mods li:last-child{border-bottom:none;}
+  .mods li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--bronze); flex:none; transform:translateY(-2px);}
+
+  /* timeline */
+  .tl{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 40px 36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-5px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--bronze); border:2px solid var(--ivory);}
+  .tl-item .yr{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--bronze-text);}
+  .tl-item h3{font-size:22px; margin:4px 0 2px;}
+  .tl-item p{font-size:14.5px; color:var(--mocha); margin:0;}
+
+  /* focus grid */
+  .focus-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  @media(max-width:760px){.focus-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.focus-grid{grid-template-columns:1fr;}}
+  .focus-cell{background:var(--ivory); padding:34px 28px; transition:background .5s var(--ease);}
+  .focus-cell:hover{background:var(--ivory-2);}
+  .focus-cell .n{font-family:var(--serif); font-size:26px; color:var(--bronze); line-height:1;}
+  .focus-cell h3{font-size:21px; margin:14px 0 0;}
+
+  /* beyond */
+  .beyond2{background:var(--linen);}
+  .beyond2-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:44px;}
+  @media(max-width:880px){.beyond2-grid{grid-template-columns:1fr;}}
+  .b2{background:var(--ivory); border:1px solid var(--line); border-radius:18px; padding:30px; box-shadow:0 12px 34px -26px rgba(52,38,31,.3);}
+  .b2 .lbl{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze-text); margin-bottom:12px;}
+  .b2 p{font-size:14.5px; color:var(--walnut); margin:0;}
+
+  /* expect */
+  .expect{background:var(--forest-deep); color:var(--sand);}
+  .expect h2{color:var(--ivory);} .expect .eyebrow{color:var(--bronze-on-dark);}
+  .expect ul{list-style:none; padding:0; margin:40px 0 0; max-width:760px;}
+  .expect li{padding:20px 0; border-top:1px solid rgba(216,200,183,.22); font-size:19px; color:var(--ivory); font-family:var(--serif); display:flex; gap:18px; align-items:baseline;}
+  .expect li:last-child{border-bottom:1px solid rgba(216,200,183,.22);}
+  .expect li span{font-family:var(--sans); font-size:13px; color:var(--bronze-on-dark); flex:none; width:30px;}
+
+  /* roles line */
+  .p-hero .roles{font-size:13px; letter-spacing:.05em; color:var(--bronze-text); margin:0 0 18px;}
+
+  /* global perspective cards */
+  .global-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:46px;}
+  @media(max-width:760px){.global-grid{grid-template-columns:1fr;}}
+  .gcard{background:var(--ivory); border:1px solid var(--line); border-radius:20px; padding:34px; box-shadow:0 12px 34px -26px rgba(52,38,31,.3); transition:transform .55s var(--ease), box-shadow .55s var(--ease), border-color .55s var(--ease);}
+  .gcard:hover{transform:translateY(-5px); box-shadow:0 30px 60px -34px rgba(52,38,31,.34); border-color:var(--sand);}
+  .gcard .lbl{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--bronze-text); margin-bottom:10px;}
+  .gcard h3{font-size:25px; margin-bottom:10px;}
+  .gcard p{font-size:14.5px; color:var(--walnut); margin:0;}
+
+  /* selected leadership */
+  .creds-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 50px; margin-top:40px;}
+  @media(max-width:680px){.creds-grid{grid-template-columns:1fr;}}
+  .cred{display:flex; gap:16px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--line);}
+  .cred .dot{width:6px; height:6px; border-radius:50%; background:var(--bronze); flex:none; transform:translateY(-2px);}
+  .cred span:not(.dot){font-size:15.5px; color:var(--ink);}
+
+  /* atlas, local and global */
+  .atlas{margin-top:46px; border-top:1px solid var(--line);}
+  .atlas-row{display:grid; grid-template-columns:220px 1fr; gap:30px; align-items:baseline; padding:28px 0; border-bottom:1px solid var(--line); transition:padding-left .45s var(--ease);}
+  .atlas-row:hover{padding-left:14px;}
+  @media(max-width:620px){.atlas-row{grid-template-columns:1fr; gap:8px;}}
+  .atlas-row .place{font-family:var(--serif); font-size:clamp(26px,3.2vw,38px); color:var(--ink); line-height:1;}
+  .atlas-row .place .pin{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze-text); display:block; font-family:var(--sans); margin-bottom:8px;}
+  .atlas-row p{font-size:15px; color:var(--walnut); margin:0;}
+
+  /* what I hope you leave with */
+  .leave{background:var(--linen);}
+  .leave-list{margin-top:40px; max-width:920px;}
+  .leave-list div{font-family:var(--serif); font-size:clamp(21px,2.8vw,32px); line-height:1.3; color:var(--ink); padding:22px 0; border-top:1px solid var(--line); display:flex; gap:20px; align-items:baseline;}
+  .leave-list div:last-child{border-bottom:1px solid var(--line);}
+  .leave-list div b{font-family:var(--sans); font-size:13px; font-weight:600; color:var(--bronze-text); flex:none; width:34px;}
+
+  /* outside */
+  .outside-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  @media(max-width:760px){.outside-grid{grid-template-columns:1fr; gap:30px;}}
+  .outside-grid p{font-size:18px; color:var(--walnut);}
+
+  /* cta */
+  .cta{text-align:center; background:linear-gradient(180deg,var(--linen),var(--ivory));}
+  .cta h2{margin-bottom:14px;}
+  .switch{margin-top:26px; font-size:14px; color:var(--mocha);}
+  .switch a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line);}
+
+  footer.site{background:var(--forest-noir); color:var(--sand); padding:70px 0 40px; position:relative; z-index:2;}
+  footer.site a{color:var(--sand); opacity:.85;} footer.site a:hover{opacity:1; color:var(--ivory);}
+  .f-row{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:flex-end;}
+  .f-logo-fb{font-family:var(--serif); font-size:24px; color:var(--ivory);} .f-logo-fb em{color:var(--bronze-on-dark); font-style:italic;}
+  .f-small{font-size:13px; color:var(--taupe); opacity:.85;}
+  .f-bottom{margin-top:40px; padding-top:24px; border-top:1px solid rgba(216,200,183,.2); font-size:12.5px; color:var(--taupe);}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site" id="hdr">
+  <div class="navbar">
+    <a class="brand" href="index.html" aria-label="Grounded in Solace, home">
+      <img class="brand-logo" src="grounded-in-solace-logo.png" alt="Grounded in Solace" onerror="this.style.display='none';document.getElementById('bf').style.display='inline';">
+      <span class="brand-fallback" id="bf" style="display:none;">Grounded <em>in Solace</em></span>
+    </a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#team">Our Care Team</a>
+      <a href="index.html#beyond">For Organizations</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="index.html#consult">Begin a consultation <span class="arr">&rarr;</span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="p-hero">
+  <div class="wrap">
+    <div class="p-hero-grid">
+      <div class="reveal">
+        <a class="back" href="index.html#team">&larr; All clinicians</a>
+        <div class="eyebrow">Founder and Clinical Director</div>
+        <h1>Jenique<br>Dean</h1>
+        <div class="creds">PhD, LCSW, CADC</div>
+        <p class="roles">Clinician, international psychologist, researcher, educator, and crisis leader.</p>
+        <p class="intro">Jenique brings clinical depth, cultural insight, international psychology training, and crisis leadership into the therapy room, helping clients turn complexity into clarity.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="index.html#consult">Begin with Jenique <span class="arr">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="p-portrait img-reveal reveal d1"><div class="ph"><span class="cap">Editorial portrait, see art direction</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="pull">
+  <div class="wrap reveal">
+    <blockquote>What feels chaotic can become <span class="si">clear.</span> That is the work, and I do not rush it.</blockquote>
+    <div class="by">Jenique Dean, PhD, LCSW, CADC</div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section>
+  <div class="wrap">
+    <div class="approach-grid">
+      <div class="reveal"><span class="eyebrow">How I work</span><h2 class="h2" style="margin-top:16px;">Warmth, held together by structure.</h2></div>
+      <div class="reveal d1">
+        <p>My work sits where clinical skill meets cultural context. I am trauma informed and EMDR trained, shaped by years of crisis response and by a doctorate in international psychology. I do not look at what you are carrying in isolation. I consider your identity, your history, the systems around you, and the world you move through.</p>
+        <p>I am direct, and I am warm. We name what is hard, make sense of it together, and build tools you can actually use long after a session ends.</p>
+        <ul class="mods">
+          <li>Trauma informed care</li>
+          <li>EMDR</li>
+          <li>Crisis response</li>
+          <li>Cultural responsiveness</li>
+          <li>International psychology</li>
+          <li>Systems thinking</li>
+          <li>Identity and context</li>
+          <li>A direct but warm clinical style</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section style="background:var(--linen);">
+  <div class="wrap">
+    <div class="reveal" style="max-width:620px; margin-bottom:50px;"><span class="eyebrow">Professional journey</span><h2 class="h2" style="margin-top:16px;">A decade of depth.</h2></div>
+    <div class="tl">
+      <div class="tl-item reveal"><div class="yr">Academic foundation</div><h3>Northern Illinois University</h3><p>Bachelor of Arts in Sociology.</p></div>
+      <div class="tl-item reveal"><div class="yr">Graduate study</div><h3>Dominican University, Master of Social Work</h3><p>The clinical foundation of the work.</p></div>
+      <div class="tl-item reveal"><div class="yr">Since 2021</div><h3>Licensed Clinical Social Worker</h3><p>More than a decade across education, child welfare, and community mental health.</p></div>
+      <div class="tl-item reveal"><div class="yr">Certification</div><h3>Certified Alcohol and Drug Counselor</h3><p>Specialized training in addiction and recovery.</p></div>
+      <div class="tl-item reveal"><div class="yr">Doctorate</div><h3>PhD in International Psychology, The Chicago School</h3><p>With an emphasis in trauma.</p></div>
+      <div class="tl-item reveal"><div class="yr">Doctoral field work</div><h3>International field work in Kuwait</h3><p>Studying trauma, culture, and community in a different context.</p></div>
+      <div class="tl-item reveal"><div class="yr">Doctoral field work</div><h3>International field work in the Philippines</h3><p>Deepening culturally responsive understanding of resilience.</p></div>
+      <div class="tl-item reveal"><div class="yr">Dissertation research</div><h3>Ghana</h3><p>Colorism and its impact on job obtainment for early adult women.</p></div>
+      <div class="tl-item reveal"><div class="yr">Global exchange</div><h3>Chicago Delegate, Tri-City ISWEP and Sister City Exchange</h3><p>Hamburg, Germany.</p></div>
+      <div class="tl-item reveal"><div class="yr">International teaching</div><h3>Presented in Germany on Trauma-Informed Care</h3><p>Teaching professionals its principles and application.</p></div>
+      <div class="tl-item reveal"><div class="yr">Leadership</div><h3>Clinical Director, mobile crisis response</h3><p>Director level leadership within complex behavioral health systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS -->
+<section>
+  <div class="wrap">
+    <div class="reveal" style="max-width:620px; margin-bottom:46px;"><span class="eyebrow">Areas of focus</span><h2 class="h2" style="margin-top:16px;">Where I can help most.</h2></div>
+    <div class="focus-grid reveal d1">
+      <div class="focus-cell"><div class="n">01</div><h3>Trauma and EMDR</h3></div>
+      <div class="focus-cell"><div class="n">02</div><h3>Addiction and recovery</h3></div>
+      <div class="focus-cell"><div class="n">03</div><h3>Identity and culture</h3></div>
+      <div class="focus-cell"><div class="n">04</div><h3>Crisis and stabilization</h3></div>
+      <div class="focus-cell"><div class="n">05</div><h3>Leadership and high pressure roles</h3></div>
+      <div class="focus-cell"><div class="n">06</div><h3>Insight and solution focused growth</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- A GLOBAL PERSPECTIVE ON HEALING -->
+<section>
+  <div class="wrap">
+    <div class="reveal" style="max-width:740px;">
+      <span class="eyebrow">A global perspective on healing</span>
+      <h2 class="h2" style="margin-top:16px;">Care shaped across cultures.</h2>
+      <p style="margin-top:22px; font-size:18px; color:var(--walnut);">Healing does not happen outside of culture, identity, family, history, or community. My work has taken me beyond the therapy room and beyond the United States, allowing me to study, teach, and collaborate across cultures. That international perspective shapes the way I listen, the questions I ask, and the care I provide.</p>
+    </div>
+    <div class="global-grid">
+      <div class="gcard reveal"><div class="lbl">International research</div><h3>Doctoral research in Ghana</h3><p>Examining colorism and its impact on job obtainment for early adult women, with attention to identity, systemic inequity, and lived experience.</p></div>
+      <div class="gcard reveal d1"><div class="lbl">International field experience</div><h3>Kuwait and the Philippines</h3><p>Field work that deepened my understanding of trauma, resilience, community, and culturally responsive care across different contexts.</p></div>
+      <div class="gcard reveal"><div class="lbl">International teaching</div><h3>Presenting in Germany</h3><p>Presented on Trauma-Informed Care, teaching professionals how its principles can shape care, communication, systems, and response.</p></div>
+      <div class="gcard reveal d1"><div class="lbl">Global exchange</div><h3>Hamburg, Germany</h3><p>Served as a Chicago Delegate for the Tri-City ISWEP and Sister City Exchange, participating in cross-cultural learning and professional exchange.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED LEADERSHIP AND RECOGNITION -->
+<section style="background:var(--linen);">
+  <div class="wrap">
+    <div class="reveal" style="max-width:620px;"><span class="eyebrow">Selected leadership and recognition</span><h2 class="h2" style="margin-top:16px;">The depth behind the work.</h2></div>
+    <div class="creds-grid reveal d1">
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>PhD in International Psychology</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>International researcher</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>Licensed Clinical Social Worker</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>International presenter</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>Certified Alcohol and Drug Counselor</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>Chicago Delegate, Tri-City ISWEP and Sister City Exchange, Hamburg, Germany</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>EMDR trained</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>Member, Chicago Association of Black Social Workers</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>Clinical Director, mobile crisis and behavioral health systems</span></div>
+      <div class="cred"><span class="dot" aria-hidden="true"></span><span>Creator, the Dissertation Doula</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL CARE. GLOBAL PERSPECTIVE. -->
+<section>
+  <div class="wrap">
+    <div class="reveal" style="max-width:700px;">
+      <span class="eyebrow">Local care. Global perspective.</span>
+      <h2 class="h2" style="margin-top:16px;">Grounded in Chicago, shaped by the world.</h2>
+      <p style="margin-top:22px; font-size:18px; color:var(--walnut);">Chicago based therapy and leadership, shaped by global study, research, and teaching.</p>
+    </div>
+    <div class="atlas reveal d1">
+      <div class="atlas-row"><div class="place"><span class="pin">Ghana</span>Research</div><p>International psychology dissertation research on colorism and its impact on employment for early adult women.</p></div>
+      <div class="atlas-row"><div class="place"><span class="pin">Kuwait</span>Field work</div><p>Exploring trauma, culture, and community context in a different part of the world.</p></div>
+      <div class="atlas-row"><div class="place"><span class="pin">Philippines</span>Field work</div><p>Deepening a cultural understanding of resilience and mental health.</p></div>
+      <div class="atlas-row"><div class="place"><span class="pin">Germany</span>Exchange and teaching</div><p>Chicago Delegate for the Tri-City ISWEP and Sister City Exchange in Hamburg, plus an international presentation on Trauma-Informed Care.</p></div>
+      <div class="atlas-row"><div class="place"><span class="pin">Chicago</span>Clinical leadership</div><p>Clinical leadership in mobile crisis response and behavioral health systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPECT -->
+<section class="expect">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px;"><span class="eyebrow">What you can expect</span><h2 class="h2" style="margin-top:16px;">When we work together.</h2></div>
+    <ul class="reveal d1">
+      <li><span>01</span>A therapist who listens deeply and brings clarity to what feels tangled.</li>
+      <li><span>02</span>A direct, nonjudgmental place to work through trauma, identity, stress, and relationships.</li>
+      <li><span>03</span>Practical tools for grounding, regulation, and lasting resilience.</li>
+      <li><span>04</span>Guidance that honors your story and your strengths.</li>
+      <li><span>05</span>Steady direction, exactly when you need it most.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHAT I HOPE YOU LEAVE WITH -->
+<section class="leave">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px;"><span class="eyebrow">What I hope you leave with</span><h2 class="h2" style="margin-top:16px;">More than you came in with.</h2></div>
+    <div class="leave-list reveal d1">
+      <div><b>01</b>A clearer understanding of what you are carrying.</div>
+      <div><b>02</b>Language for what once felt confusing.</div>
+      <div><b>03</b>Tools you can actually use outside of session.</div>
+      <div><b>04</b>A stronger connection to your own voice.</div>
+      <div><b>05</b>The sense that your story makes more sense than you thought.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTSIDE -->
+<section>
+  <div class="wrap">
+    <div class="outside-grid">
+      <div class="img-reveal reveal" style="aspect-ratio:5/4; border-radius:26px; overflow:hidden; box-shadow:0 30px 70px -45px rgba(36,48,33,.6);"><div class="ph linen"><span class="cap">Detail, warm and quiet</span></div></div>
+      <div class="reveal d1">
+        <span class="eyebrow">Outside the room</span>
+        <h2 class="h2" style="margin:16px 0 18px; font-size:clamp(28px,3.6vw,42px);">On living intentionally.</h2>
+        <p>Outside of work, I value calm and intentional living. I travel when I can, I am always learning, and I care a great deal about family and about creating spaces that feel grounded and good to be in. The steadiness, growth, and sense of ownership I hope for my clients are the same things I work toward in my own life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap reveal">
+    <span class="eyebrow">An invitation</span>
+    <h2 class="h2" style="margin-top:16px;">Begin with <span class="si" style="color:var(--bronze);">Jenique.</span></h2>
+    <p style="max-width:42ch; margin:0 auto 8px; color:var(--walnut); font-weight:300; font-size:19px;">If clarity, depth, and steady direction are what you are looking for, I would be glad to meet you.</p>
+    <p style="margin-top:26px;"><a class="btn btn-primary" href="index.html#consult">Begin a consultation <span class="arr">&rarr;</span></a></p>
+    <p class="switch">Looking for a different fit? <a href="antanet.html">Meet Antanet</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-row">
+      <div>
+        <div class="f-logo-fb">Grounded <em>in Solace</em></div>
+        <p class="f-small" style="margin:12px 0 0;">680 N Lake Shore Dr, Suite 110, Chicago, IL 60611</p>
+      </div>
+      <div class="f-small"><a href="tel:+13122100087">(312) 210 0087</a> &nbsp; <a href="mailto:Hello@GroundedinSolace.com">Hello@GroundedinSolace.com</a></div>
+    </div>
+    <div class="f-bottom">&copy; <span id="yr"></span> Grounded in Solace. Rooted in strength, rising with purpose.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var hdr=document.getElementById('hdr');
+  window.addEventListener('scroll', function(){ hdr.classList.toggle('scrolled', window.scrollY>30); }, {passive:true});
+  var t=document.querySelectorAll('.reveal, .img-reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    t.forEach(function(el){io.observe(el);});
+  } else { t.forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grounded in Solace | Photography Art Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#41523F; --forest-deep:#2E3A2B; --forest-noir:#243021; --fern:#5A6B50;
+    --sage:#8F9984; --bronze:#9A6A33; --bronze-soft:#B58E5D; --bronze-text:#7E5626; --bronze-on-dark:#D2AB76; --taupe:#C9BCA6;
+    --ink:#34261F; --walnut:#5E4638; --mocha:#7A5E4C; --sand:#D8C8B7; --stone:#C7C2BA;
+    --linen:#F3EEE8; --ivory:#FBF9F6; --ivory-2:#F7F3EE; --line:#E6DDD2; --line-soft:#EFE8DE;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --maxw:1080px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--ivory); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.5; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.02'/%3E%3C/svg%3E"); mix-blend-mode:multiply;}
+  h1,h2,h3,h4{font-family:var(--serif); font-weight:500; color:var(--ink); margin:0; line-height:1.06; letter-spacing:-.01em;}
+  p{margin:0 0 1em; max-width:70ch;} strong{color:var(--walnut); font-weight:600;}
+  .si{font-family:var(--serif); font-style:italic;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 40px; position:relative; z-index:2;}
+  @media(max-width:680px){.wrap{padding:0 22px;}}
+  .eyebrow{font-family:var(--sans); font-weight:500; font-size:11.5px; letter-spacing:.32em; text-transform:uppercase; color:var(--bronze-text);}
+  .reveal{opacity:0; transform:translateY(20px); filter:blur(6px); transition:all 1s var(--ease);}
+  .reveal.in{opacity:1; transform:none; filter:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;filter:none!important;}}
+
+  .cover{min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 70px; position:relative; overflow:hidden;}
+  .cover h1{font-size:clamp(44px,8vw,96px); line-height:.98; font-weight:500; letter-spacing:-.02em;}
+  .cover h1 .si{color:var(--bronze);}
+  .cover .sub{font-size:21px; color:var(--walnut); font-weight:300; max-width:52ch; margin-top:28px;}
+  .cover .meta{margin-top:54px; display:flex; flex-wrap:wrap; gap:12px 40px; font-size:13px; color:var(--mocha); border-top:1px solid var(--line); padding-top:24px;}
+  .cover .meta b{display:block; font-family:var(--serif); font-size:18px; color:var(--ink); font-weight:600;}
+  .orb{position:absolute; border-radius:50%; filter:blur(46px); opacity:.5; z-index:0;}
+  .orb.a{width:460px;height:460px;right:-120px;top:8%;background:radial-gradient(circle,rgba(154,106,51,.45),transparent 70%);}
+  .orb.b{width:380px;height:380px;left:-110px;bottom:6%;background:radial-gradient(circle,rgba(90,107,80,.4),transparent 70%);}
+
+  section{padding:80px 0; border-top:1px solid var(--line);}
+  .secnum{font-size:12px; letter-spacing:.28em; color:var(--bronze); font-weight:600;}
+  h2.t{font-size:clamp(30px,4.4vw,48px); margin:10px 0 8px;}
+  .lead{font-size:19px; color:var(--walnut); font-weight:300; max-width:58ch;}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:40px;} @media(max-width:760px){.two{grid-template-columns:1fr;}}
+  .three{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;} @media(max-width:760px){.three{grid-template-columns:1fr;}}
+  .card{background:var(--ivory); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 12px 34px -26px rgba(52,38,31,.3);}
+  .card h3{font-size:23px; margin-bottom:10px;}
+  .card p{font-size:14.5px; color:var(--walnut); margin:0;}
+  .card .lbl{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze-text); margin-bottom:6px;}
+
+  ul.clean{list-style:none; padding:0; margin:0;}
+  ul.clean li{padding:9px 0 9px 24px; border-bottom:1px solid var(--line-soft); position:relative; font-size:14.5px; color:var(--walnut);}
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{content:""; position:absolute; left:2px; top:17px; width:6px; height:6px; border-radius:50%; background:var(--bronze);}
+  ul.clean li b{color:var(--ink);}
+
+  .swatches{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-top:8px;} @media(max-width:680px){.swatches{grid-template-columns:repeat(3,1fr);}}
+  .sw{border-radius:12px; overflow:hidden; border:1px solid var(--line);}
+  .sw .c{height:64px;} .sw .n{font-size:10px; color:var(--mocha); padding:7px 8px; letter-spacing:.04em;}
+
+  .swatch-grade{display:flex; height:80px; border-radius:14px; overflow:hidden; border:1px solid var(--line); margin-top:10px;}
+  .swatch-grade div{flex:1;}
+
+  .clin{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:30px;} @media(max-width:760px){.clin{grid-template-columns:1fr;}}
+  .clin .panel{border-radius:20px; overflow:hidden; border:1px solid var(--line); box-shadow:0 16px 44px -30px rgba(52,38,31,.4);}
+  .clin .ph{height:170px; position:relative;}
+  .clin .ph.j{background:linear-gradient(150deg,var(--fern),var(--forest) 60%,var(--forest-deep));}
+  .clin .ph.a{background:linear-gradient(150deg,var(--taupe),var(--bronze-soft) 55%,var(--mocha));}
+  .clin .ph span{position:absolute; left:18px; bottom:14px; color:var(--ivory); font-family:var(--serif); font-style:italic; font-size:20px;}
+  .clin .body{padding:26px 26px 30px;}
+  .clin .body .role{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--bronze-text);}
+  .clin .body h3{font-size:27px; margin:6px 0 4px;}
+  .clin .body .mood{font-family:var(--serif); font-style:italic; color:var(--forest); font-size:17px; margin-bottom:14px;}
+  .clin .row{display:flex; gap:8px; font-size:13px; padding:9px 0; border-bottom:1px solid var(--line-soft);}
+  .clin .row:last-child{border-bottom:none;}
+  .clin .row b{color:var(--bronze-text); font-weight:600; min-width:96px; display:inline-block; font-size:11px; letter-spacing:.1em; text-transform:uppercase;}
+  .clin .row span{color:var(--walnut); flex:1;}
+
+  table{width:100%; border-collapse:collapse; font-size:13.5px; background:var(--ivory); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:14px;}
+  th,td{text-align:left; padding:12px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  th{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--bronze-text); background:var(--ivory-2);}
+  tr:last-child td{border-bottom:none;} td b{color:var(--ink);}
+
+  .dd{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:10px;} @media(max-width:680px){.dd{grid-template-columns:1fr;}}
+  .dobox{border:1px solid var(--line); border-radius:14px; padding:22px; background:var(--ivory);}
+  .dobox.do{border-left:3px solid var(--sage);} .dobox.dont{border-left:3px solid var(--bronze);}
+  .dobox h4{font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; font-family:var(--sans); font-weight:600;}
+  .dobox.do h4{color:var(--sage);} .dobox.dont h4{color:var(--bronze-text);}
+
+  footer{background:var(--forest-noir); color:var(--sand); padding:60px 0; margin-top:40px; position:relative; z-index:2;}
+  footer h3{color:var(--ivory); font-size:28px;} footer .small{font-size:12.5px; color:var(--taupe);}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Photography Art Direction</div>
+    <h1 class="reveal" style="margin-top:24px;">Images that feel <span class="si">composed,</span><br>never captured.</h1>
+    <p class="sub reveal">The complete visual language for Grounded in Solace. A photography system built to live in Architectural Digest, Kinfolk, Cereal, and The Gentlewoman, with the composed calm of an Aman or Edition suite, while holding warmth, dignity, and quiet confidence in every frame.</p>
+    <div class="meta reveal">
+      <div><span>Brand</span><b>Grounded in Solace</b></div>
+      <div><span>Use</span><b>Web, social, print, press</b></div>
+      <div><span>Mood</span><b>Quiet luxury, editorial, human</b></div>
+      <div><span>Palette</span><b>Forest, bronze, linen</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 01 PHILOSOPHY -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">01 / Visual philosophy</div>
+    <h2 class="t reveal">The feeling first.</h2>
+    <p class="lead reveal">Most therapy photography tries to look reassuring and ends up looking generic. We do the opposite. We make images that feel like a beautiful interiors story, then let the warmth and humanity carry the reassurance quietly. Every frame should look like a single still lifted from a calm, well lit morning.</p>
+    <div class="three" style="margin-top:34px;">
+      <div class="card reveal"><div class="lbl">Tone</div><h3>Stillness</h3><p>Unhurried, breathing room, a sense that nothing here is rushed. Subjects caught mid thought, not mid smile.</p></div>
+      <div class="card reveal"><div class="lbl">Tone</div><h3>Warmth</h3><p>Sunlight, skin, natural texture. The viewer should feel held before they read a single word.</p></div>
+      <div class="card reveal"><div class="lbl">Tone</div><h3>Craft</h3><p>Architectural framing, intentional negative space, the restraint of an editorial spread.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 COLOR & GRADE -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">02 / Color and grade</div>
+    <h2 class="t reveal">One warm, unified world.</h2>
+    <p class="lead reveal">Every image is graded toward the brand palette so the site reads as one continuous space. Warm white balance, lifted shadows, gentle desaturation, and a whisper of grain.</p>
+    <div class="swatches reveal" style="margin-top:26px;">
+      <div class="sw"><div class="c" style="background:#2E3A2B;"></div><div class="n">Forest deep</div></div>
+      <div class="sw"><div class="c" style="background:#41523F;"></div><div class="n">Forest</div></div>
+      <div class="sw"><div class="c" style="background:#9A6A33;"></div><div class="n">Bronze</div></div>
+      <div class="sw"><div class="c" style="background:#C9BCA6;"></div><div class="n">Taupe</div></div>
+      <div class="sw"><div class="c" style="background:#D8C8B7;"></div><div class="n">Sand</div></div>
+      <div class="sw"><div class="c" style="background:#F3EEE8;"></div><div class="n">Linen</div></div>
+    </div>
+    <div class="two" style="margin-top:30px;">
+      <div class="card reveal">
+        <div class="lbl">Grade recipe</div>
+        <ul class="clean">
+          <li><b>White balance</b> warm, roughly 5400 to 5800K, never cool or clinical</li>
+          <li><b>Shadows</b> lifted and soft, with a faint green to brown tint in the blacks</li>
+          <li><b>Highlights</b> rolled off, no harsh white clipping, creamy not blown</li>
+          <li><b>Saturation</b> pulled back 10 to 15 percent, skin tones protected and kept rich</li>
+          <li><b>Grain</b> fine 35mm style grain at low strength for an analog softness</li>
+          <li><b>Contrast</b> medium low, matte finish, a subtle film curve</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">The signature look</div>
+        <p style="font-size:14.5px; color:var(--walnut);">Think Kinfolk interiors meeting a Toteme campaign. Sunlit, tonal, and quiet. Build one master LUT from these rules and apply it across every image so portraits, interiors, and details feel like the same afternoon.</p>
+        <div class="swatch-grade"><div style="background:#F3EEE8;"></div><div style="background:#D8C8B7;"></div><div style="background:#B58E5D;"></div><div style="background:#7A5E4C;"></div><div style="background:#41523F;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LIGHT + LENS -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">03 / Lighting and camera</div>
+    <h2 class="t reveal">Light like a window,<br>not a studio.</h2>
+    <div class="two" style="margin-top:30px;">
+      <div class="card reveal">
+        <div class="lbl">Lighting</div>
+        <ul class="clean">
+          <li><b>Primary</b> soft natural window light, large north facing source, or diffused through linen</li>
+          <li><b>Direction</b> side light for gentle modeling and shadow, never flat front fill</li>
+          <li><b>Time</b> mid morning or late afternoon for warmth, golden but not orange</li>
+          <li><b>Shaping</b> a single large diffusion panel plus a soft bounce, negative fill on the shadow side for depth</li>
+          <li><b>Mood</b> let real shadows fall across walls and skin. Shadow is part of the story</li>
+          <li><b>Avoid</b> on camera flash, hard speedlights, cool LED panels, busy color casts</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">Camera and lenses</div>
+        <ul class="clean">
+          <li><b>Format</b> full frame or medium format for that gentle, dimensional fall off</li>
+          <li><b>85mm f1.8 to f2</b> hero portraits, soft separation, flattering compression</li>
+          <li><b>50mm f1.8</b> natural portraits and seated conversation framing</li>
+          <li><b>35mm f2.8</b> environmental portraits and interiors with context</li>
+          <li><b>100mm macro</b> details, hands, textures, ceramics, paper</li>
+          <li><b>Aperture</b> keep eyes tack sharp, let backgrounds melt, never gimmicky bokeh</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 BACKGROUNDS + STYLING -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">04 / Backgrounds and interior styling</div>
+    <h2 class="t reveal">The room is a character.</h2>
+    <p class="lead reveal">Shoot in spaces that feel like a serene boutique hotel suite, not an office. Warm oak, plaster walls, stone, and living plants. Where the city appears, let it be Chicago in texture rather than cliché, the limestone and blackened steel of Streeterville and the pale light off the lake. Style every surface with restraint.</p>
+    <div class="two" style="margin-top:30px;">
+      <div class="card reveal">
+        <div class="lbl">Backgrounds and locations</div>
+        <ul class="clean">
+          <li><b>Walls</b> warm plaster, limewash in linen or sage, natural oak paneling</li>
+          <li><b>Textures</b> bouclé, raw linen, travertine, aged brass, ceramic, paper</li>
+          <li><b>Greenery</b> olive branches, a single fiddle leaf, dried palms, eucalyptus</li>
+          <li><b>Architecture</b> arched doorways, large windows, soft sheer curtains</li>
+          <li><b>Chicago, with restraint</b> limestone, blackened steel, and lake light, referenced quietly and never the postcard skyline</li>
+          <li><b>Furniture</b> a sculptural lounge chair, a low oak table, a linen sofa</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">Props and styling</div>
+        <ul class="clean">
+          <li><b>On surfaces</b> a single lit candle, a ceramic cup, a stack of cloth bound books</li>
+          <li><b>In hand</b> warm tea or iced coffee, a journal, reading glasses</li>
+          <li><b>Tonal only</b> every prop drawn from the brand palette, nothing bright or branded</li>
+          <li><b>Negative space</b> leave surfaces mostly empty, let air do the styling</li>
+          <li><b>Personal</b> small honest touches, never staged perfection</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 WARDROBE + GLAM -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">05 / Wardrobe, hair and makeup</div>
+    <h2 class="t reveal">Polished, tonal, and real.</h2>
+    <div class="three" style="margin-top:30px;">
+      <div class="card reveal">
+        <div class="lbl">Wardrobe</div>
+        <ul class="clean">
+          <li><b>Palette</b> espresso, camel, cream, sage, walnut, bronze, ivory</li>
+          <li><b>Fabrics</b> linen, fine knit, silk, wool, suede, matte cotton</li>
+          <li><b>Silhouette</b> tailored and relaxed, drape over structure, quiet luxury</li>
+          <li><b>Avoid</b> logos, busy prints, pure white, true black, neon, shiny synthetics</li>
+          <li><b>Jewelry</b> minimal warm metals, one considered piece, no clutter</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">Hair</div>
+        <ul class="clean">
+          <li><b>Finish</b> natural, healthy, touchable, never stiff or over set</li>
+          <li><b>Texture</b> celebrate natural texture and curl, defined and soft</li>
+          <li><b>Movement</b> a little life, as if caught on a calm morning</li>
+          <li><b>Avoid</b> heavy product shine, severe styling, anything that reads dated</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">Makeup</div>
+        <ul class="clean">
+          <li><b>Skin</b> dewy and luminous, real texture visible, the opposite of matte and heavy</li>
+          <li><b>Palette</b> warm neutrals, soft bronze, a quiet berry or nude lip</li>
+          <li><b>Eyes</b> defined but soft, no harsh liner, groomed natural brow</li>
+          <li><b>Goal</b> the subject looks like the best, most rested version of herself</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 POSING + CROP + EDIT -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">06 / Posing, cropping and editing</div>
+    <h2 class="t reveal">Caught, not posed.</h2>
+    <div class="three" style="margin-top:30px;">
+      <div class="card reveal">
+        <div class="lbl">Posing and direction</div>
+        <ul class="clean">
+          <li>Direct in moments, not poses. Ask for a breath, a look out the window, a real laugh</li>
+          <li>Bodies at a slight angle, weight settled, shoulders soft and open</li>
+          <li>Hands occupied and natural, holding a cup, resting, gesturing mid sentence</li>
+          <li>Gaze often away from the lens for editorial calm, with a few warm direct frames</li>
+          <li>Seated and in motion, never stiff studio standing</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">Cropping and composition</div>
+        <ul class="clean">
+          <li>Generous negative space for headlines and air, subject off center</li>
+          <li>Mix scales, a wide environmental frame, a tight intimate portrait, a detail</li>
+          <li>Brave editorial crops, top of head cropped, profile at the edge</li>
+          <li>Shoot for both tall 4 by 5 and wide 16 by 9 so the web has options</li>
+          <li>Keep eyeline on a third, let the room breathe around the figure</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="lbl">Editing style</div>
+        <ul class="clean">
+          <li>Retouch lightly, keep pores, fine lines, and real skin</li>
+          <li>Even the tones to the master grade, warm and matte</li>
+          <li>Dodge and burn for gentle dimension, never plastic</li>
+          <li>Consistent grain and a soft film curve across the full set</li>
+          <li>No heavy filters, no cool blue shadows, no oversharpening</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PER CLINICIAN -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">07 / Two clinicians, two worlds</div>
+    <h2 class="t reveal">Distinct, yet one family.</h2>
+    <p class="lead reveal">The sisters in tone, not twins. Each clinician gets a direction that mirrors her personality and ideal client, while sharing the same grade so the set still feels like one practice.</p>
+    <div class="clin">
+      <div class="panel reveal">
+        <div class="ph j"><span>Jenique</span></div>
+        <div class="body">
+          <div class="role">Founder and Clinical Director</div>
+          <h3>Jenique Dean</h3>
+          <div class="mood">Grounded in vision, rooted in transformation.</div>
+          <div class="row"><b>Energy</b><span>Composed, intentional, quietly powerful. Leadership with warmth.</span></div>
+          <div class="row"><b>Ground</b><span>Deeper forest greens, espresso, bronze. Refined, architectural settings.</span></div>
+          <div class="row"><b>Wardrobe</b><span>Tailored knit or a clean column dress in espresso, walnut, or forest. One elegant gold piece.</span></div>
+          <div class="row"><b>Setting</b><span>A sculptural chair by a tall window, books, a single candle. Stillness and structure.</span></div>
+          <div class="row"><b>Posing</b><span>Seated, considered, a direct grounding gaze. The person you trust to bring clarity.</span></div>
+          <div class="row"><b>Lens</b><span>85mm for authority and elegance, a 35mm environmental frame for her office world.</span></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="ph a"><span>Antanet</span></div>
+        <div class="body">
+          <div class="role">Therapist</div>
+          <h3>Antanet Roberts</h3>
+          <div class="mood">Grounded in leadership, rooted in community.</div>
+          <div class="row"><b>Energy</b><span>Warm, confident, full of life. Motivating and immediately disarming.</span></div>
+          <div class="row"><b>Ground</b><span>Warmer camel, copper, linen, terracotta accents. Light filled, inviting spaces.</span></div>
+          <div class="row"><b>Wardrobe</b><span>Soft camel or cream knit, a relaxed silk in warm tones. Texture and ease over formality.</span></div>
+          <div class="row"><b>Setting</b><span>A bright linen sofa, greenery, tea, a window with movement. Open and human.</span></div>
+          <div class="row"><b>Posing</b><span>A genuine laugh, leaning in, a few candid in motion frames. The person who lifts you.</span></div>
+          <div class="row"><b>Lens</b><span>50mm for natural warmth and connection, 100mm for joyful details and hands.</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:13px; color:var(--mocha); margin-top:18px;">Shoot one duo portrait of the two together for the team and press, balanced between their two grounds, to show one practice with two distinct hands.</p>
+  </div>
+</section>
+
+<!-- 08 SHOT LIST -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">08 / Shot list</div>
+    <h2 class="t reveal">What to capture.</h2>
+    <table class="reveal">
+      <tr><th style="width:22%;">Frame</th><th style="width:30%;">Use on site</th><th>Notes</th></tr>
+      <tr><td><b>Hero film still</b></td><td>Homepage hero, full bleed</td><td>Environmental, mostly empty, room for an oversized headline. Calm interior or a figure at a window, wide 16 by 9.</td></tr>
+      <tr><td><b>Jenique portrait</b></td><td>Diptych, her page</td><td>Tall 4 by 5, seated, grounding gaze, her forest world.</td></tr>
+      <tr><td><b>Antanet portrait</b></td><td>Diptych, her page</td><td>Tall 4 by 5, warm and candid, her copper and linen world.</td></tr>
+      <tr><td><b>Duo portrait</b></td><td>About, press, team</td><td>The two together, balanced tone, one practice.</td></tr>
+      <tr><td><b>Interiors</b></td><td>Philosophy, service tiles</td><td>Oak, light, plants, a single chair, morning shadow on a wall.</td></tr>
+      <tr><td><b>Details</b></td><td>Journal, textures, accents</td><td>Hands and tea, folded linen, candle, ceramics, a leaf, paper.</td></tr>
+      <tr><td><b>Lifestyle</b></td><td>Recognition, social</td><td>Quiet rituals, slow morning, a walk, a book. Human and unposed.</td></tr>
+      <tr><td><b>For organizations</b></td><td>Speaking, corporate</td><td>A poised speaking moment, a workshop table, refined and editorial.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 09 DO / DONT + DELIVERABLES -->
+<section>
+  <div class="wrap">
+    <div class="secnum reveal">09 / Guardrails and deliverables</div>
+    <h2 class="t reveal">Hold the line.</h2>
+    <div class="dd">
+      <div class="dobox do reveal">
+        <h4>Always</h4>
+        <ul class="clean">
+          <li>Natural light, warm grade, real skin and texture</li>
+          <li>Diverse, authentic, dignified representation</li>
+          <li>Architectural framing and generous negative space</li>
+          <li>Tonal wardrobe and props drawn from the palette</li>
+          <li>Stillness, breath, and genuine emotion</li>
+        </ul>
+      </div>
+      <div class="dobox dont reveal">
+        <h4>Never</h4>
+        <ul class="clean">
+          <li>Stock therapy clichés, tissue boxes, clasped hands on a couch</li>
+          <li>Fake laughter, staged eye contact, forced reassurance</li>
+          <li>Cool or clinical light, harsh flash, blue shadows</li>
+          <li>Busy prints, logos, pure white or true black wardrobe</li>
+          <li>Heavy retouching or trendy filters</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:24px;">
+      <div class="lbl">Technical deliverables for web</div>
+      <ul class="clean">
+        <li><b>Formats</b> deliver high resolution masters, export site assets as AVIF and WebP</li>
+        <li><b>Crops</b> provide each key image in 16 by 9, 4 by 5, and 1 by 1 for responsive art direction</li>
+        <li><b>Resolution</b> at least 2400px on the long edge for hero and feature images</li>
+        <li><b>Color</b> sRGB for web, embed the master grade, keep files under control for fast loading</li>
+        <li><b>Naming</b> consistent, descriptive file names for a tidy content library</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--bronze-on-dark);">Grounded in Solace</div>
+    <h3 style="margin-top:10px;">Rooted in strength, rising with purpose.</h3>
+    <p class="small" style="max-width:50ch; margin-top:10px;">Hand this guide to your photographer, stylist, and glam team. With one shoot built to this system, every image on the site will feel like it belongs to the same quiet, luxurious world.</p>
+  </div>
+</footer>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
